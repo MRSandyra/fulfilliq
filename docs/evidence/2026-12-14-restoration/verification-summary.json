@@ -1,0 +1,42 @@
+{
+  "verified_at_utc": "2026-12-14T04:18:11.041896+00:00",
+  "scope": "VERIFIED_LOCAL_SYNTHETIC_ONLY",
+  "head_unchanged": "b0a429435b595efb7c604f8774b664e1ca9ecb9b",
+  "restored_files": 85,
+  "identical_files_preserved": 5,
+  "reference_hashes_verified": 90,
+  "baseline_preimages_backed_up": 39,
+  "backup_directory": "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-restoration-ff76eef3cdc54db5a3fbfb15d00b9fa8\\backup",
+  "conflicts": 0,
+  "existing_historical_evidence": "UNCHANGED",
+  "python_tests": 63,
+  "frontend_tests": 19,
+  "backend_checks": {
+    "pytest": "PASS",
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "mypy": "PASS",
+    "actionlint": "PASS",
+    "terraform_fmt": "PASS",
+    "terraform_validate": "PASS",
+    "git_diff_check": "PASS",
+    "http_import_action_conflict_persistence_backup_restore": "PASS",
+    "existing_lambda_source_and_zip_provenance": "PASS",
+    "restored_90_file_hashes": "PASS"
+  },
+  "frontend_checks": {
+    "frontend_tests": "PASS",
+    "frontend_lint": "PASS",
+    "frontend_typecheck_and_build": "PASS",
+    "frontend_source_input_hashes": "PASS"
+  },
+  "frontend_execution": "Hash-identical isolated mirror; rebuilt index/JS/CSS all identical to restored build",
+  "push": "NOT_RUN",
+  "deploy": "NOT_RUN",
+  "commit": "NOT_RUN",
+  "aws": "NOT_RUN",
+  "capacity_benchmarks": "NOT_RERUN_UNCHANGED_CODE_PREVIOUS_RESULTS_RETAINED",
+  "browser_file_transfers": "NOT_RETESTED_PREVIOUS_NOT_VERIFIED_REMAINS",
+  "product_pilot": "NOT_READY",
+  "operational_ml": "NOT_READY_OFF"
+}

@@ -1,5 +1,7 @@
+from fulfilliq.storage import resolve_snapshot
+
 from fulfilliq.local_pipeline import ingest_batches
-from fulfilliq.transform import canonical_json
+from fulfilliq.transform import batch_id_from_bytes, canonical_json
 
 
 def event():
@@ -22,11 +24,16 @@ def event():
 def test_local_ingest_idempotence_and_quarantine(tmp_path):
     source = tmp_path / "batches" / "order_placed"
     source.mkdir(parents=True)
-    (source / "good.jsonl").write_text(canonical_json(event()) + "\n")
-    (source / "bad.jsonl").write_text("{broken\n")
+    body = (canonical_json(event()) + "\n").encode()
+    (source / (batch_id_from_bytes(body) + ".jsonl")).write_bytes(body)
     output = tmp_path / "output"
     first = ingest_batches(tmp_path / "batches", output)
+    before = (output / "current.json").read_bytes()
+    (source / "bad.jsonl").write_text("{broken\n")
     second = ingest_batches(tmp_path / "batches", output)
-    assert first["curated"] == 1 and first["quarantined"] == 1  # PIPE-006
+    assert first["curated"] == 1 and first["quarantined"] == 0
+    assert second["quarantined"] == 1
     assert second["duplicates"] == 1
-    assert (output / "quarantine" / "bad.json").exists()
+    assert list((output / "quarantine").glob("*.json"))
+    assert (output / "current.json").read_bytes() == before
+    assert len(list(resolve_snapshot(output).glob("curated/*/*.jsonl"))) == 1

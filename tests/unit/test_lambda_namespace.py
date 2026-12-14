@@ -3,6 +3,10 @@ import json
 from io import BytesIO
 from pathlib import Path
 
+from botocore.exceptions import ClientError
+
+from fulfilliq.transform import batch_id_from_bytes, canonical_json
+
 
 class FakeS3:
     def __init__(self, objects: dict[str, bytes]):
@@ -13,6 +17,14 @@ class FakeS3:
         return {"Body": BytesIO(self.objects[Key])}
 
     def put_object(self, *, Bucket, Key, Body, **kwargs):
+        if kwargs.get("IfNoneMatch") == "*" and Key in self.objects:
+            raise ClientError(
+                {
+                    "Error": {"Code": "PreconditionFailed"},
+                    "ResponseMetadata": {"HTTPStatusCode": 412},
+                },
+                "PutObject",
+            )
         self.objects[Key] = Body
         self.puts.append(Key)
 
@@ -41,19 +53,20 @@ def test_namespaced_olist_event_is_written_outside_the_smoke_prefix():
         "freight_brl": 2,
         "product_category_primary": "housewares",
     }
-    raw_key = "raw/olist/olist-2018-08-31-100/order_placed/batch.jsonl"
+    batch_id = batch_id_from_bytes((canonical_json(event) + "\n").encode())
+    raw_key = f"raw/olist/olist-2018-08-31-100/order_placed/{batch_id}.jsonl"
     s3 = FakeS3({raw_key: (json.dumps(event) + "\n").encode()})
     invoke_event = {"Records": [{"s3": {"bucket": {"name": "bucket"}, "object": {"key": raw_key}}}]}
 
     response = load_handler()(invoke_event, None, s3_client=s3)
 
     assert response["records"][0]["status"] == "curated"
-    assert "curated/olist/olist-2018-08-31-100/order_placed/batch.jsonl" in s3.objects
-    assert "curated/order_placed/batch.jsonl" not in s3.objects
+    assert f"curated/olist/olist-2018-08-31-100/order_placed/{batch_id}.jsonl" in s3.objects
+    assert f"curated/order_placed/{batch_id}.jsonl" not in s3.objects
 
     duplicate = load_handler()(invoke_event, None, s3_client=s3)
     assert duplicate["records"][0]["status"] == "duplicate"
-    assert s3.puts == ["curated/olist/olist-2018-08-31-100/order_placed/batch.jsonl"]
+    assert s3.puts == [f"curated/olist/olist-2018-08-31-100/order_placed/{batch_id}.jsonl"]
 
 
 def test_multi_record_delivery_quarantines_bad_batch_and_keeps_duplicate_idempotent():
@@ -71,7 +84,8 @@ def test_multi_record_delivery_quarantines_bad_batch_and_keeps_duplicate_idempot
         "freight_brl": 2,
         "product_category_primary": "housewares",
     }
-    good_key = "raw/order_placed/good.jsonl"
+    batch_id = batch_id_from_bytes((canonical_json(good) + "\n").encode())
+    good_key = f"raw/order_placed/{batch_id}.jsonl"
     bad_key = "raw/order_placed/bad.jsonl"
     s3 = FakeS3({good_key: (json.dumps(good) + "\n").encode(), bad_key: b"{broken\n"})
     event = {
@@ -88,5 +102,5 @@ def test_multi_record_delivery_quarantines_bad_batch_and_keeps_duplicate_idempot
 
     assert [row["status"] for row in first["records"]] == ["curated", "quarantined"]
     assert [row["status"] for row in retry["records"]] == ["duplicate", "duplicate"]
-    assert s3.puts.count("curated/order_placed/good.jsonl") == 1
-    assert "quarantine/bad.json" in s3.objects
+    assert s3.puts.count(f"curated/order_placed/{batch_id}.jsonl") == 1
+    assert any(key.startswith("quarantine/") for key in s3.objects)

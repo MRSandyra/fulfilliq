@@ -2,12 +2,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import tempfile
 from datetime import UTC, datetime
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import pandas as pd
 
 from .config import SOURCE_FILES, ensure_dir
+from .storage import publish_snapshot
+from .transform import canonical_json, validate_batch
 
 REQUIRED_COLUMNS = {
     "orders": {
@@ -53,12 +57,35 @@ def read_source(source: Path) -> dict[str, pd.DataFrame]:
             continue
         if not path.exists():
             raise SourceValidationError(f"missing required source file: {filename}")
-        frames[logical] = pd.read_csv(path)
+        frames[logical] = pd.read_csv(path, dtype={"price": "string", "freight_value": "string"})
         missing = REQUIRED_COLUMNS.get(logical, set()) - set(frames[logical].columns)
         if missing:
             raise SourceValidationError(f"{filename} missing required columns: {sorted(missing)}")
     if frames["orders"]["order_id"].duplicated().any():
         raise SourceValidationError("orders source has duplicate order_id values")
+    for table, keys in (
+        ("items", ["order_id", "order_item_id"]),
+        ("customers", ["customer_id"]),
+        ("products", ["product_id"]),
+        ("sellers", ["seller_id"]),
+        ("translations", ["product_category_name"]),
+    ):
+        if table in frames and (
+            frames[table][keys].isna().any().any() or frames[table].duplicated(keys).any()
+        ):
+            raise SourceValidationError(f"{table}: NULL_OR_DUPLICATE_PRIMARY_KEY")
+    statuses = {
+        "created",
+        "approved",
+        "invoiced",
+        "processing",
+        "shipped",
+        "delivered",
+        "canceled",
+        "unavailable",
+    }
+    if not frames["orders"]["order_status"].isin(statuses).all():
+        raise SourceValidationError("orders: UNSUPPORTED_HISTORICAL_STATUS")
     return frames
 
 
@@ -89,8 +116,22 @@ def _order_facts(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
     customers = frames["customers"][["customer_id", "customer_state"]].copy()
     if (pd.to_numeric(items["freight_value"], errors="coerce") < 0).any():
         raise SourceValidationError("order items contain negative freight_value")
-    items["price"] = pd.to_numeric(items["price"], errors="raise")
-    items["freight_value"] = pd.to_numeric(items["freight_value"], errors="raise")
+
+    def cents(value):
+        try:
+            amount = Decimal(str(value))
+            if (
+                not amount.is_finite()
+                or not 0 <= amount <= Decimal("999999999999")
+                or amount != amount.quantize(Decimal("0.01"))
+            ):
+                raise ValueError
+            return amount
+        except (InvalidOperation, ValueError):
+            raise SourceValidationError("items: MONEY_REQUIRES_FINITE_EXACT_CENTS") from None
+
+    items["price"] = items["price"].map(cents)
+    items["freight_value"] = items["freight_value"].map(cents)
     rich = items.merge(
         products[["product_id", "product_category_name"]], on="product_id", how="left"
     )
@@ -136,7 +177,7 @@ def _order_facts(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return facts
 
 
-def prepare(source: Path, output: Path) -> dict:
+def _prepare_files(source: Path, output: Path) -> dict:
     frames = read_source(source)
     facts = _order_facts(frames)
     ensure_dir(output)
@@ -155,6 +196,22 @@ def prepare(source: Path, output: Path) -> dict:
         ]
     ].dropna(subset=["order_purchase_timestamp", "order_estimated_delivery_date", "items_count"])
     placed_events = []
+    ledger = []
+    for position, row in enumerate(facts.to_dict("records"), 2):
+        missing = [
+            name
+            for name in ("order_purchase_timestamp", "order_estimated_delivery_date", "items_count")
+            if pd.isna(row[name])
+        ]
+        ledger.append(
+            {
+                "source_row": position,
+                "order_id": row["order_id"],
+                "result": "rejected" if missing else "accepted",
+                "reason": "HISTORICAL_CHECKOUT_FIELDS_MISSING" if missing else None,
+                "missing_fields": missing,
+            }
+        )
     for row in placed.to_dict("records"):
         placed_events.append(
             {
@@ -194,6 +251,8 @@ def prepare(source: Path, output: Path) -> dict:
         for row in outcomes.to_dict("records")
     ]
     for name, events in (("order_placed", placed_events), ("delivery_outcome", outcome_events)):
+        for event in events:
+            validate_batch(canonical_json(event) + "\n")
         (output / f"{name}.jsonl").write_text(
             "\n".join(json.dumps(x, sort_keys=True) for x in events) + ("\n" if events else ""),
             encoding="utf-8",
@@ -206,7 +265,11 @@ def prepare(source: Path, output: Path) -> dict:
         "outcome_events": len(outcome_events),
         "missing_customer_state": int(facts["customer_state"].isna().sum()),
         "multi_seller_orders": int((facts["seller_count"] > 1).sum()),
+        "source_orders": len(ledger),
+        "rejected_orders": sum(row["result"] == "rejected" for row in ledger),
+        "provenance": "olist-historical-source-contract",
     }
+    (output / "reconciliation.json").write_text(json.dumps(ledger, indent=2), encoding="utf-8")
     (output / "quality.json").write_text(json.dumps(quality, indent=2), encoding="utf-8")
     (output / "source_manifest.json").write_text(
         json.dumps(validate_source(source), indent=2), encoding="utf-8"
@@ -237,3 +300,13 @@ def prepare(source: Path, output: Path) -> dict:
     )
     training.to_json(output / "facts.jsonl", orient="records", lines=True, date_format="iso")
     return quality
+
+
+def prepare(source: Path, output: Path) -> dict:
+    """Preserve historical semantics; exclusions are explicit, private row receipts."""
+    ensure_dir(output)
+    with tempfile.TemporaryDirectory(prefix=".prepare-", dir=output) as temporary:
+        stage = Path(temporary)
+        result = _prepare_files(source, stage)
+        publish_snapshot(output, {p.name: p.read_bytes() for p in stage.iterdir() if p.is_file()})
+    return result

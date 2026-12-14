@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .config import DEFAULT_MAX_BYTES, DEFAULT_MAX_RECORDS, ensure_dir
+from .storage import resolve_snapshot
 from .transform import batch_id_from_bytes, canonical_json
 
 
@@ -29,6 +30,9 @@ def create_batches(
 ) -> dict:
     if order_limit is not None and order_limit < 1:
         raise ValueError("order_limit must be at least 1")
+    input_dir = resolve_snapshot(input_dir)
+    if max_records < 1 or max_bytes < 1:
+        raise ValueError("batch limits must be positive")
     cutoff = datetime.fromisoformat(as_of) if as_of else None
     if order_limit is not None and any(output_dir.glob("*/*.jsonl")):
         raise ValueError("staged replay output must be a new, empty directory")
@@ -55,6 +59,8 @@ def create_batches(
             row = canonical_json(event)
             candidate = current + [row]
             candidate_bytes = ("\n".join(candidate) + "\n").encode("utf-8")
+            if len((row + "\n").encode("utf-8")) > max_bytes:
+                raise ValueError("single record exceeds batch byte limit")
             if current and (len(candidate) > max_records or len(candidate_bytes) > max_bytes):
                 content = ("\n".join(current) + "\n").encode("utf-8")
                 batch_id = batch_id_from_bytes(content)
@@ -70,6 +76,14 @@ def create_batches(
             ids.append(batch_id)
         result[kind] = ids
     manifest = {"as_of": as_of, "batches": result}
+    quality_path = input_dir / "quality.json"
+    if quality_path.exists():
+        quality = json.loads(quality_path.read_text())
+        manifest["source_reconciliation"] = {
+            k: quality[k]
+            for k in ("source_orders", "rejected_orders", "placed_events")
+            if k in quality
+        }
     (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     if order_limit is not None:
         (output_dir / "stage-manifest.json").write_text(

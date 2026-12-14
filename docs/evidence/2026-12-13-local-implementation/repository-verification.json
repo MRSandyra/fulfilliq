@@ -1,0 +1,26 @@
+{
+  "scope": "VERIFIED_LOCAL_SYNTHETIC_ONLY",
+  "repository": "D:\\My Life\\Projects\\portfolio\\fulfilliq",
+  "python_tests": 63,
+  "checks": {
+    "pytest": "PASS",
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "mypy": "PASS",
+    "actionlint": "PASS",
+    "terraform_fmt": "PASS",
+    "terraform_validate": "PASS",
+    "git_diff_check": "PASS",
+    "built_ui_http_smoke": "PASS",
+    "transferred_lambda_provenance": "PASS"
+  },
+  "frontend_source": "Byte-identical to the copy verified with19 frontend tests, lint, TypeScript and build",
+  "actual_aws": "NOT_RUN",
+  "github_actions": "NOT_RUN",
+  "browser_file_transfers": "NOT_VERIFIED_HARNESS",
+  "temporary_services": "STOPPED",
+  "ephemeral_browser_key": "REVOKED",
+  "historical_evidence": "UNCHANGED",
+  "reproduced_and_fixed_final_boundary": "/assets arbitrary CSV/unreferenced JS denied; index-referenced JS/CSS only",
+  "terraform_retry": "Sandbox cache permission failure; validate passed after a scoped elevated retry, no backend/cloud operation"
+}

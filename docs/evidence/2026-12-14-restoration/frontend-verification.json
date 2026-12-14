@@ -1,0 +1,30 @@
+{
+  "started_at_utc": "2026-12-14T04:16:27.177319+00:00",
+  "execution_directory": "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-restoration-ff76eef3cdc54db5a3fbfb15d00b9fa8\\frontend",
+  "method": "Fresh locked npm ci in a hash-identical temporary mirror; target dependency/build directories untouched",
+  "checks": {
+    "frontend_tests": "PASS",
+    "frontend_lint": "PASS",
+    "frontend_typecheck_and_build": "PASS",
+    "frontend_source_input_hashes": "PASS"
+  },
+  "tests": 19,
+  "rebuilt_assets": [
+    {
+      "path": "index.html",
+      "sha256": "2cbac12f17b2af58ffd7d8ce5c780925f65e3e83ca00529a88d24b9448735b8d",
+      "identical_to_restored_build": true
+    },
+    {
+      "path": "assets/index-CyvYFkA5.js",
+      "sha256": "edc04c9b7529c39ebc19826db0a7ad19c1db0f9b3be75f84599aa81344fee070",
+      "identical_to_restored_build": true
+    },
+    {
+      "path": "assets/index-BirTe0U2.css",
+      "sha256": "644fa7e6dbd0afaa56e993aa4b4811b1d1833d9a819be5e495c2885c1337a065",
+      "identical_to_restored_build": true
+    }
+  ],
+  "completed_at_utc": "2026-12-14T04:16:32.188551+00:00"
+}

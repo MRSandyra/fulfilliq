@@ -7,11 +7,34 @@ from fulfilliq.exports import DASHBOARD_PUBLIC_FILES, copy_dashboard_data
 
 def _safe_payload(name: str) -> object:
     if name == "manifest.json":
-        return {"schema_version": 1, "dataset_mode": "synthetic", "files": []}
+        return {
+            "schema_version": 1,
+            "dataset_mode": "synthetic",
+            "files": [],
+            "source_name": "Synthetic FulfillIQ fixtures",
+            "source_url": "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce",
+            "source_period": "synthetic",
+            "generated_at_utc": "2026-12-13T00:00:00+00:00",
+            "source_system": "duckdb-local",
+            "model_version": None,
+        }
     if name == "overview.json":
-        return {"total_orders": 1, "eligible_delivered_orders": 1}
+        return {
+            "total_orders": 1,
+            "eligible_delivered_orders": 1,
+            "late_delivered_orders": 0,
+            "late_delivery_rate": 0,
+            "gmv_brl": 10,
+            "undelivered_orders": 0,
+        }
     if name == "quality.json":
-        return {"label_coverage": 1, "definition": "aggregate only"}
+        return {
+            "label_coverage": 1,
+            "definition": "Late means delivered calendar date is after promised calendar date.",
+            "quarantined_batches": 0,
+            "duplicate_batches": 0,
+            "orphan_outcomes": 0,
+        }
     if name == "risk_summary.json":
         return {"model_available": False}
     return []

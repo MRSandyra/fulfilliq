@@ -1,5 +1,13 @@
 # Product
 
+## Provisional operations extension — 13 December 2026
+
+A separate /ops route now supports one configured store/source, one generic CSV contract, up to five registered local operators, explicit currency/timezone, transparent priority rules and persistent assignments/handling status/notes. SQLite transactions store exact acknowledged inputs, source revisions, row receipts and audit history. The built UI is served privately by a loopback-only Python service; it is development hosting, with no LAN/internet security claim.
+
+All examples use synthetic records. The user confirmed that merchant export, business semantics, target access and ownership are not yet available. Product pilot remains NOT_READY; local implementation can be reviewed for internal UAT. ML is OFF and operational ML remains NOT_READY. Historical Olist facts and model evidence below retain their original scope; they do not validate a merchant adapter or intervention benefit.
+
+See docs/operational-csv-contract.md, docs/local-operations-runbook.md and docs/evidence/2026-12-13-local-implementation/report.md. This extends the incumbent Operate interface; DESIGN.md and its existing system files are preserved.
+
 
 ## Platform
 

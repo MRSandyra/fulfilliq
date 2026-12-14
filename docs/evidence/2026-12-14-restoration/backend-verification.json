@@ -1,0 +1,109 @@
+{
+  "started_at_utc": "2026-12-14T04:14:40.364582+00:00",
+  "scope": "VERIFIED_LOCAL_SYNTHETIC_ONLY",
+  "checks": {
+    "pytest": "PASS",
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "mypy": "PASS",
+    "actionlint": "PASS",
+    "terraform_fmt": "PASS",
+    "terraform_validate": "PASS",
+    "git_diff_check": "PASS",
+    "http_import_action_conflict_persistence_backup_restore": "PASS",
+    "existing_lambda_source_and_zip_provenance": "PASS",
+    "restored_90_file_hashes": "PASS"
+  },
+  "commands": {
+    "pytest": [
+      "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-implementation-5698cade16bd43ea9d15615f092259f9\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "pytest",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\tests\\unit",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\tests\\contract",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\tests\\integration",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\tests\\ml",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-restoration-ff76eef3cdc54db5a3fbfb15d00b9fa8\\pytest-temp",
+      "--junitxml=C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-restoration-ff76eef3cdc54db5a3fbfb15d00b9fa8\\pytest.xml"
+    ],
+    "ruff": [
+      "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-implementation-5698cade16bd43ea9d15615f092259f9\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "--no-cache",
+      "--config",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\pyproject.toml",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\src",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\tests",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\lambda",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\scripts"
+    ],
+    "ruff_format": [
+      "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-implementation-5698cade16bd43ea9d15615f092259f9\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "--no-cache",
+      "--config",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\pyproject.toml",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\src",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\tests",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\lambda",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\scripts"
+    ],
+    "mypy": [
+      "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-implementation-5698cade16bd43ea9d15615f092259f9\\venv\\Scripts\\python.exe",
+      "-B",
+      "-m",
+      "mypy",
+      "--config-file",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\pyproject.toml",
+      "--cache-dir",
+      "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-restoration-ff76eef3cdc54db5a3fbfb15d00b9fa8\\mypy-cache",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\src\\fulfilliq"
+    ],
+    "actionlint": [
+      "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-audit-7816d818b5364e5eb2f9feed8b4f6fc6\\actionlint-bin\\actionlint.exe",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\.github\\workflows\\ci.yml",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq\\.github\\workflows\\deploy-lambda.yml"
+    ],
+    "terraform_fmt": [
+      "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-audit-7816d818b5364e5eb2f9feed8b4f6fc6\\terraform-bin\\terraform.exe",
+      "-chdir=D:\\My Life\\Projects\\portfolio\\fulfilliq\\infra\\terraform",
+      "fmt",
+      "-check",
+      "-recursive"
+    ],
+    "terraform_validate": [
+      "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-audit-7816d818b5364e5eb2f9feed8b4f6fc6\\terraform-bin\\terraform.exe",
+      "-chdir=D:\\My Life\\Projects\\portfolio\\fulfilliq\\infra\\terraform",
+      "validate",
+      "-no-color"
+    ],
+    "git_diff_check": [
+      "git",
+      "--no-optional-locks",
+      "-c",
+      "safe.directory=D:/My Life/Projects/portfolio/fulfilliq",
+      "-c",
+      "core.safecrlf=false",
+      "-C",
+      "D:\\My Life\\Projects\\portfolio\\fulfilliq",
+      "diff",
+      "--check"
+    ]
+  },
+  "cloud": "NOT_RUN",
+  "push": "NOT_RUN",
+  "deploy": "NOT_RUN",
+  "temporary_service": "STOPPED",
+  "temporary_keys": "REVOKED",
+  "completed_at_utc": "2026-12-14T04:15:36.442997+00:00"
+}

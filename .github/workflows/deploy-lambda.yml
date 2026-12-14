@@ -13,6 +13,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: python scripts/build_lambda.py
       - uses: aws-actions/configure-aws-credentials@v4
-        with: { role-to-assume: ${{ vars.FULFILLIQ_DEPLOY_ROLE_ARN }}, aws-region: ${{ vars.AWS_REGION }} }
-      - run: aws lambda update-function-code --function-name "${{ vars.FULFILLIQ_LAMBDA_NAME }}" --zip-file fileb://artifacts/fulfilliq-lambda.zip
+        with:
+          role-to-assume: ${{ vars.FULFILLIQ_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - run: aws lambda update-function-code --function-name "${{ vars.FULFILLIQ_LAMBDA_NAME }}" --zip-file fileb://artifacts/fulfilliq-lambda-current.zip
       - run: aws lambda wait function-updated --function-name "${{ vars.FULFILLIQ_LAMBDA_NAME }}"

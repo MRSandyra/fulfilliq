@@ -31,7 +31,7 @@ variable "bucket_name" {
 
 variable "lambda_zip_path" {
   type    = string
-  default = "../../artifacts/fulfilliq-lambda.zip"
+  default = "../../artifacts/fulfilliq-lambda-current.zip"
 }
 
 variable "expiry_hint" {

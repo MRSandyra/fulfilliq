@@ -1,0 +1,575 @@
+{
+  "created_at_utc": "2026-12-14T04:12:57.462661+00:00",
+  "target": "D:\\My Life\\Projects\\portfolio\\fulfilliq",
+  "source": "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-implementation-5698cade16bd43ea9d15615f092259f9\\checkout",
+  "head_before": "b0a429435b595efb7c604f8774b664e1ca9ecb9b",
+  "working_tree_before": "",
+  "counts": {
+    "KEEP_IDENTICAL": 5,
+    "RESTORE_BASELINE_WITH_BACKUP": 39,
+    "RESTORE_MISSING": 46
+  },
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "e729342426e3c257625930d75a21c8ed34ad67d34616e9b6eab40d225feabc37",
+      "previous_sha256": "7d32627b6c41488a848697c235b0e43711ff9cb6d178643ea3f29b18e223f839"
+    },
+    {
+      "path": ".github/workflows/deploy-lambda.yml",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "1ab3f8ddaa15dd290c9978d8d73c5020d37054a80ab80936d1c456041b4fa74a",
+      "previous_sha256": "2b987b744f7c1a7508ee8956ccca3cb71468b362a8e17ac78f1488e366916af8"
+    },
+    {
+      "path": ".gitignore",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "53de45d9292edaf71e1ed5a07721c4dfd56e44e6f834c35adc96a9e47e720614",
+      "previous_sha256": "e7dca84fe97a7e29ee17c7d190ddd73deb6fa535affbaf1ea13b35322ef2c62d"
+    },
+    {
+      "path": "Makefile",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "b45e8a1f47ee1f926270d3d60df4cf6e3496372a3d738c88dee80286ca9a2729",
+      "previous_sha256": "0cf64be70d35faeb8e4c0deb5342b897a0c119c95c35407a68b8f697f0bbdcea"
+    },
+    {
+      "path": "PRODUCT.md",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "31e636b37475d93491e1f215204c2efc8bbdd92ddaa8d2849e4a7bfd47985c23",
+      "previous_sha256": "4662f02188d1664f13fd915d0cae298fd92349f8653a12830d0cd563bea6ef80"
+    },
+    {
+      "path": "README.md",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "624a796333b7b23e196a623223b969712aacb1ef791e2611e9b4df18e225177a",
+      "previous_sha256": "82b23c626367d5492011171a280c4f646f115bcb1f43f47db0d5db467b053937"
+    },
+    {
+      "path": "artifacts/fulfilliq-lambda-current.manifest.json",
+      "action": "KEEP_IDENTICAL",
+      "sha256": "aa9554824c830ebba5c4076da5e82e299bdcf1bbc8b24fe10139381e9fab6d37",
+      "previous_sha256": "aa9554824c830ebba5c4076da5e82e299bdcf1bbc8b24fe10139381e9fab6d37"
+    },
+    {
+      "path": "artifacts/fulfilliq-lambda-current.zip",
+      "action": "KEEP_IDENTICAL",
+      "sha256": "03231cf0bcefe2350edd18992e524322efd669709f3c633ec230b805e1964117",
+      "previous_sha256": "03231cf0bcefe2350edd18992e524322efd669709f3c633ec230b805e1964117"
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/acceptance-matrix.md",
+      "action": "RESTORE_MISSING",
+      "sha256": "2510c13ab44cd0bf9f862772d23ef12cac839cde9406140ba82cfca26ff808fe",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/automatic-alert-drill.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "2c5ab08a48ea58a0feecdb6e077f6ce0d0479645527dd6b99f354d4a43d152b1",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/before-probes.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "6595cc5770b35fc8b3a64b874e200282fe8d9141abbcb7ceeb109f900ca9926b",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/capacity-initial.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "bdfa7d18bc0f1432d33dbcd334a84372c063d1bbcb526350222ed6b9e13d574d",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/historical-mobile.jpg",
+      "action": "RESTORE_MISSING",
+      "sha256": "a0df6061ca1af5dbc618111358345e42b9e74617cdab831c0dab050f5146ed3f",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/lambda-build-manifest.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "aa9554824c830ebba5c4076da5e82e299bdcf1bbc8b24fe10139381e9fab6d37",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/npm-audit.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "4f5c99a7601d1373393bd6179d56e45e5c1270fa423943fa75c0552c1f9034a6",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/operator-capacity-before-preview.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "b75f91cdcdbe5913b8511d158f9b336189400997de9852228b2780e211c8d675",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/operator-capacity-final.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "bc57a4eab47900dad6757c5591f8f125ca70dd25164656077c05288204f4beb9",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/operator-capacity-fixed.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "4728b18ec252582d2666fc6335951c0976a3de14fbeea7f31bc5de7c2f13c1f1",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/ops-desktop.jpg",
+      "action": "RESTORE_MISSING",
+      "sha256": "3474f526689ea0844e6c0619fb95a19561f7a718354787cf7eea12b6885e3222",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/ops-mobile.jpg",
+      "action": "RESTORE_MISSING",
+      "sha256": "360e02526a35750db6ba7990fb2f4ecac5cb1d248de7b5aaeb15b3d7e027ac94",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/pip-audit.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "840e33916da1416aed381950f02175c1d0e6cefb73960a00d575dad1b79c60fe",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/post-transfer.md",
+      "action": "RESTORE_MISSING",
+      "sha256": "f057e8fbc5adb3f9b42926543a2573f95916be702adfd0308e2b07102f4c9445",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/pytest-local.xml",
+      "action": "RESTORE_MISSING",
+      "sha256": "6c3ed2c16507e88ad94e9b99afc4143ce58ad99844788199878d4aa7df057dcb",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/pytest-repository.xml",
+      "action": "RESTORE_MISSING",
+      "sha256": "4df60316f4b6e187e035c572422960a9dd69cfc726f9f2f56be2f16885ca167d",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/report.md",
+      "action": "RESTORE_MISSING",
+      "sha256": "b4a9f55f157d07489576b51a2685a807b25456732b7de564bdfade4de16e9c75",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/repository-checks.txt",
+      "action": "RESTORE_MISSING",
+      "sha256": "c8f30694cdb2ae34ff3d89c3a0d6fb04b4bd2b5ccadf413fcaba5559ebf66bce",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/repository-terraform-validate.txt",
+      "action": "RESTORE_MISSING",
+      "sha256": "539108b58a8497e2500026f86a254ae017267021c649e91243f0d6dfa4028916",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/repository-verification.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "9c501b7e9fc69b46e56440a4ca9c24b3520d9eee8414af13130da4d933ff3cca",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/transfer-manifest.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "7379caa4daeadcb80e94c22b09debfa6e62de588e93842ce8e4459d63ae8fd35",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/ui-finish-review.md",
+      "action": "RESTORE_MISSING",
+      "sha256": "2d07862d478c69fb1e3268fe7b6b0c871ed221e0d95553283494ad2d8094c1f7",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/evidence/2026-12-13-local-implementation/verification-summary.json",
+      "action": "RESTORE_MISSING",
+      "sha256": "adfec8cc9492ca2af7014412d77f4091978d0fbbd1a7090051caaf55e0b24095",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/local-operations-runbook.md",
+      "action": "RESTORE_MISSING",
+      "sha256": "539f9c0d664818f8364058506e7ab2a3aa353fc47ffecc8ac9fe2387d5340c6c",
+      "previous_sha256": null
+    },
+    {
+      "path": "docs/operational-csv-contract.md",
+      "action": "RESTORE_MISSING",
+      "sha256": "ba2aa12271f25037d508077b6ae997f8baa8cb5225095d1637444caa947e280c",
+      "previous_sha256": null
+    },
+    {
+      "path": "infra/terraform/main.tf",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "89efdf454cb801c7455f43ce992bda85982897dc321d7d86815c8d349d53e868",
+      "previous_sha256": "1f7185fc416f2fb88668126d0d084237889cc94631d89a563d8fd62155aa5a0e"
+    },
+    {
+      "path": "infra/terraform/variables.tf",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "3270567e405c288d8bf03c58ee45d9665f5cf69f507294aaa804f8a6b244e7d8",
+      "previous_sha256": "98b5f7fd670910b690271706c003f984d776d834a40933eeba68cddf850664a7"
+    },
+    {
+      "path": "lambda/handler.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "5b62a6e8450c7d675f708db1785514f83fe9a0b1f4957b25b138c28973905f95",
+      "previous_sha256": "2ba0cfc25ab0e0a3583efd713beea362372ab2d1a38239e6d0cb4c1fa9e422b5"
+    },
+    {
+      "path": "lambda/requirements.txt",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "2f861fc16f0bd7048f36f63c388f6d7eb8dbdfaae517b52edd687b13f2d32b15",
+      "previous_sha256": "07e21eb143f11bcc5b8a1c247c0e28048282c806175e3497bb58e2768b7e94c4"
+    },
+    {
+      "path": "pyproject.toml",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "801ae34c7355ac9cfb8a790eb1867df4dc0f000fc1101a57b8d2bdd2b137bafc",
+      "previous_sha256": "9909f0786e5a911ff2a42d8a31012efc40f61bce8b8a8315b2f64e795ac8114f"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "704496865e9549beacb3915d2ccf368fa5213b192115821ce061fa515ef9622b",
+      "previous_sha256": "38f37c046dbdedf6bd7caad7e91782fd335ea06e7c362950435adcb1646676d4"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "action": "RESTORE_MISSING",
+      "sha256": "8f02013d466d67f96fde44e5a3017afcb7dd86dfc97c4af1a240e8a6f40f16ad",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/build_lambda.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "98da5fca413826e6f949aa8c93e9a74ec01fde3f9290de44b53a16d6093dfe68",
+      "previous_sha256": "2fca2754de3f572a0318451ee279aa2954fc12f697c4711a0bb8f690e7a4f89c"
+    },
+    {
+      "path": "scripts/generate_operational_fixture.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "0dd9e65f17c686e99b8e087ba644421f33bb83875934d15cdc121496aae37567",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/verify_local_operations.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "440834e5bc9e620f7216806531aa88d1c72c554ca3e2bf118d06e1f37f5ec43f",
+      "previous_sha256": null
+    },
+    {
+      "path": "scripts/verify_operator_capacity.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "47e8f6ee29f5ff2b8fbc47b43c1e87a9832620f6030465b8b343f67c745c544f",
+      "previous_sha256": null
+    },
+    {
+      "path": "sql/01_order_placed.sql",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "8249fb9adeb35cddd12b5f9b7ee15e941c027334e6a2b809c72eac6c2ac2b40f",
+      "previous_sha256": "45365270eed8abacdc8fc073c4ea072ba427d4bd96efd2f02582e4a9a2766aa7"
+    },
+    {
+      "path": "sql/03_quality_views.sql",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "69ee04c4a9fc4581d452c5b6e264fa8531d570c6d1522f665ef8e7675a4c2dee",
+      "previous_sha256": "49e939ffd95990dba2d1c79b1c5c97a40c35c6a3dbfbecc6b2902710ab7847e3"
+    },
+    {
+      "path": "sql/04_order_facts.sql",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "bab2fabe45fd869fa359e0982559882fd121f5f04877804dfbf68172a5ed0b82",
+      "previous_sha256": "4477ddaed95851a07fe25b407a9aeba363498d38b9415066e18802bcc5cf8035"
+    },
+    {
+      "path": "src/fulfilliq/cli.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "1bc5bac9e1420b93da4c5e275f44b84d3bcf2d20d830d8a77ddb018b7bad44cb",
+      "previous_sha256": "428f3bee5307e986c4d1ab8aa0da07fa020201f13f4f1ce73fb45dc3834f5dcd"
+    },
+    {
+      "path": "src/fulfilliq/contracts.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "2302b91b14860a0cc8d35a922640037d3eede6ffc18f87fe4342cd7ca6ec2f2a",
+      "previous_sha256": "e8c9adc5dd5cf76eaa636a8551a310b4cc7f951d718e8e604d5f8a273610fe2d"
+    },
+    {
+      "path": "src/fulfilliq/datasets.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "9d30937fdffcad654f9dcffe265d835470f562b83c9b23f565dc99bc96dfe5e5",
+      "previous_sha256": "a319006b4fe923ba7a2d231b6774f7e823c90c4ebfaf2ba456b810c04ec5c4fa"
+    },
+    {
+      "path": "src/fulfilliq/exports.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "24af7d279155bd5965c5f606c86bf1ea7efe8600723b118c1691b77cc66da560",
+      "previous_sha256": "1ab0d5dc4eead8fef11585bb2018296c4222e13bc63d54b78b3b4d11c0446714"
+    },
+    {
+      "path": "src/fulfilliq/local_pipeline.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "03b37199402c60455684ac1484cb993276be741063e086c3f8732ce21b1318b8",
+      "previous_sha256": "cc048c3bb9263653df3beda0b23f82b44e779802cd1ea2bd24f602f9e510051d"
+    },
+    {
+      "path": "src/fulfilliq/metrics.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "cf02e83f298e9b70c6f2f510a4ae049bbd33eadc16bc312e9e093cb7625d8d5b",
+      "previous_sha256": "6485b67b948ac9cf7cf3ece8bb6c82112d61779f2056b037dcc946ba5e9f68ef"
+    },
+    {
+      "path": "src/fulfilliq/ml/score.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "07dd3cc521503ddb39bde43f080f2655f7380f9dabe60c91815e7335a12ddde0",
+      "previous_sha256": "e4e256618e2bb56304565b4a819625d535fe0d530dd825c1f13e53be72c8a860"
+    },
+    {
+      "path": "src/fulfilliq/operations.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "db4e748ef64361d5350345747d7420baa715a7c38b5b1c393b418c24015be833",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/fulfilliq/ops_server.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "96ae8f1de1f1f93afe19b620d7ae146cf044ae250d0172de4a398afa5109e35a",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/fulfilliq/reconciliation.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "a3d8678f999a26e461d07aad32601e1506342705435b60528213cc69d2b64634",
+      "previous_sha256": "f5472c9aa35f12e23d40bfcdf44a36c6d2fd277baa980ca3f60f04dff8cdc167"
+    },
+    {
+      "path": "src/fulfilliq/replay.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "30def06ab8ab94d59c2b9e0de8133365a0c722c178d8602e4a9d42a95e098931",
+      "previous_sha256": "12c91c08f71733ebe434878f50d7ff4ac62772229c392a9720b87a251d5269cf"
+    },
+    {
+      "path": "src/fulfilliq/storage.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "2a04682883defd345a529f08da151e4aa02cdb53b82741e1071c5eb7667717cf",
+      "previous_sha256": null
+    },
+    {
+      "path": "src/fulfilliq/transform.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "5be5ad5556620f8dfd0fd9901c7e22887b3fabf0fe1e276150e2a60f3fb34ef5",
+      "previous_sha256": "9418bb99068413f90a0df989b2996f1b54c3a737e77ff9f2b2d632398edb74c5"
+    },
+    {
+      "path": "tests/conftest.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "ba7c7736342ba32f96cac0cc902e490862b0c806f91365ecae71a29617db11a0",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/contract/test_operations.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "a1ec8f82487a2441194617a887004a41f09ecaf6ee138648b6e8f9293fc3c3a2",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/integration/test_historical_safety.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "74721b001303286f17ef06f80c880c4f926cfccd34a8d640275bc37bcd1e4be9",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/integration/test_historical_sql.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "fdc91c2a1d4ce6ec07d1fd68b617587968d2d66f7795e4d2510c66d8f073c829",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/integration/test_local_pipeline.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "44f54cd74676b0603bb00942e0a6251b98da0867391080d21ee5ecab114e5fc9",
+      "previous_sha256": "628d1ead436dfa98360d2f47180b15fec2a82bd5489954b00970da053677f0e0"
+    },
+    {
+      "path": "tests/integration/test_operations_http.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "4b162be831ebaf3302d4c33e57b469fdb6f58770c4cf6c03fd4f460b496838a4",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/integration/test_operations_workflow.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "bc3d070ebed46c86cbe54e57c26173959dd1718d62a960c5858e67bc2464a13c",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/unit/test_dashboard_privacy.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "6e5ea8bcfc2a9fe8e54ab140b3a179599e3f1788a89162e677c268a09da0d610",
+      "previous_sha256": "6345800ab1230c8acc4e6caf7b3b8dbbd13d019fdeb175af450a974a4db1f4fa"
+    },
+    {
+      "path": "tests/unit/test_lambda_namespace.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "7afacad9fa3b2c759e90355eb7014dd672eabb126f8407af6c392e347d3f6f46",
+      "previous_sha256": "80d0b4583be21352f0bec7c9a6b00de13da0a81de88af86000dcbd7bccb5abd7"
+    },
+    {
+      "path": "tests/unit/test_metrics.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "75afd52903b9d840e2429559e3d186ad9b106ff18b9d0ef6e1b05b2904e84f67",
+      "previous_sha256": "e2f2c3224a5baa7647709ea41ef8ac1b5b3c678e0b2fa73497a528f1bf63131a"
+    },
+    {
+      "path": "tests/unit/test_ml_disabled.py",
+      "action": "RESTORE_MISSING",
+      "sha256": "b4a9ff20e200f12b46bdea46c63776846efc3e45085ee926423b135b498d667e",
+      "previous_sha256": null
+    },
+    {
+      "path": "tests/unit/test_reconciliation.py",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "003cafb6ce0a10b4d4bd591c98622eaf1e722e175b1849adfe75c58aafb5828a",
+      "previous_sha256": "b3901a7e5ca2ddab4a7a3d80c43964e40ea1a1294a05411e8b6e60a65842c327"
+    },
+    {
+      "path": "web/dist/assets/index-BirTe0U2.css",
+      "action": "KEEP_IDENTICAL",
+      "sha256": "644fa7e6dbd0afaa56e993aa4b4811b1d1833d9a819be5e495c2885c1337a065",
+      "previous_sha256": "644fa7e6dbd0afaa56e993aa4b4811b1d1833d9a819be5e495c2885c1337a065"
+    },
+    {
+      "path": "web/dist/assets/index-CyvYFkA5.js",
+      "action": "KEEP_IDENTICAL",
+      "sha256": "edc04c9b7529c39ebc19826db0a7ad19c1db0f9b3be75f84599aa81344fee070",
+      "previous_sha256": "edc04c9b7529c39ebc19826db0a7ad19c1db0f9b3be75f84599aa81344fee070"
+    },
+    {
+      "path": "web/dist/index.html",
+      "action": "KEEP_IDENTICAL",
+      "sha256": "2cbac12f17b2af58ffd7d8ce5c780925f65e3e83ca00529a88d24b9448735b8d",
+      "previous_sha256": "2cbac12f17b2af58ffd7d8ce5c780925f65e3e83ca00529a88d24b9448735b8d"
+    },
+    {
+      "path": "web/package-lock.json",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "b476012c7ccd16066bea502ad6bd9bb7958e189c11afb43b910b3121eb03c670",
+      "previous_sha256": "3a7ee0883a07e7b749eeed62029005ad805c604fdc87146ac83c62a6398f289c"
+    },
+    {
+      "path": "web/package.json",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "e79c7a65a1d6f1e3639d553a3b7e526cf764080a76f0296a696b8d2302978ef3",
+      "previous_sha256": "b373d15423f7c491f0c6fdf68ee0f761e4684be6341f70f37b529f522fe98680"
+    },
+    {
+      "path": "web/src/boundary.tsx",
+      "action": "RESTORE_MISSING",
+      "sha256": "d3e7e37ee754ff055e7286b99d5d18d75e833a49957399bcd1e88ed4870d7c40",
+      "previous_sha256": null
+    },
+    {
+      "path": "web/src/data.test.ts",
+      "action": "RESTORE_MISSING",
+      "sha256": "719e2c0a0104273345d9223c16cb6619d1da83a69333ab8a8049856b03c94edc",
+      "previous_sha256": null
+    },
+    {
+      "path": "web/src/data.ts",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "f0695aa09440a399f26c58f9577402cf1cbb48088748a28bd36f867c6ca4ac84",
+      "previous_sha256": "0d0a7de8cf349434193e47f389cbe339ecc6e3739ce5531fc5d198a10726d114"
+    },
+    {
+      "path": "web/src/main.tsx",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "229f5228a533fe16de45f2ffe57dcee2faae6248587725b7d9f4f73a243c9536",
+      "previous_sha256": "c05fed6118d679a61d5867e928da4df119485a8bbd90af8f089abfd197c9da30"
+    },
+    {
+      "path": "web/src/math.ts",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "8be0ae5e38377496de6fe84955d859c89b81d58abc9c570a6f8729c9b57a42d9",
+      "previous_sha256": "f9daa59429fa5f3f80f1924552be123dcd71d5440d6099d5b2818b67c3654acf"
+    },
+    {
+      "path": "web/src/ops-app.test.tsx",
+      "action": "RESTORE_MISSING",
+      "sha256": "2c3ac8e15f6661c620d10d393214cb741304e474e426639b7bb9ad8bd73f9d8e",
+      "previous_sha256": null
+    },
+    {
+      "path": "web/src/ops-app.tsx",
+      "action": "RESTORE_MISSING",
+      "sha256": "d424da809be950eef31c86ea3bff54377bd9542ebe6c73ba49ea5a2a7831ee1c",
+      "previous_sha256": null
+    },
+    {
+      "path": "web/src/ops-schema.test.ts",
+      "action": "RESTORE_MISSING",
+      "sha256": "9faf1c3b9b6fd120866ccb688ff641df9f8a1b4d50b7377ff682b65f04d0426a",
+      "previous_sha256": null
+    },
+    {
+      "path": "web/src/ops-schema.ts",
+      "action": "RESTORE_MISSING",
+      "sha256": "a28b26eb86ed81106f448edb75274b913c25848295752a584461203e2bc76078",
+      "previous_sha256": null
+    },
+    {
+      "path": "web/src/ops.css",
+      "action": "RESTORE_MISSING",
+      "sha256": "d4d73b945db80a17a358f1f6b9535debccda753ceaad92d94ba4072799fd3687",
+      "previous_sha256": null
+    },
+    {
+      "path": "web/src/styles.css",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "56796c99726924b53f2af88e80ebd09c5380ea25f910bf44f0e301bdcbd8df0a",
+      "previous_sha256": "c23da66fe47f734b7a73f780ca58554c27b7c49e87bc22c339a4471fa488b58f"
+    },
+    {
+      "path": "web/src/types.ts",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "759b3add6b28538730be19b5741ed54a352a8feace44be54e60bb4a040d49634",
+      "previous_sha256": "4fc47ccc2dda3168776cb1b77523442bc99cf7ed62c5504698aed8d9a52d289e"
+    },
+    {
+      "path": "web/vite.config.ts",
+      "action": "RESTORE_BASELINE_WITH_BACKUP",
+      "sha256": "e3bf21f6cff7b11fa5d10246a9d1c3628c690c6f92536717628c5ba62f69c0ef",
+      "previous_sha256": "c28ed176f4fb879e3475bd537a23b8dc0cf0f66ef3708355e7e892a18ef46876"
+    }
+  ],
+  "historical_evidence_before": {
+    "docs/evidence/ci-cd.md": "ea4975101132f86cd3e0d8d98b29807a10800003af81095244032c0bac6577e8",
+    "docs/evidence/cloud-deployment.md": "57663fb4221745f6c43d213d48ed80e61010baa52ddd883f83fdb6b2f1603f63",
+    "docs/evidence/cloud-failure-recovery.md": "367e793ccdcf6bb01c6282c3ee9ada6ba27015b3ecc4a53744a4ba87b86adb92",
+    "docs/evidence/cloud-preflight.md": "a5a89c7910fb7f696acef137884dbb4673fb279938d2926bb863171020cea906",
+    "docs/evidence/cloud-queries.md": "953ccb0bc1e3cd7578935083fbf0b2896857e1680704a27639e3bddfdad22c08",
+    "docs/evidence/cost-checks.md": "0190db2d1625b195e0dbbaf449b7f2b47682b4bfd8813891d1273c9d58505791",
+    "docs/evidence/dashboard-smoke.md": "202ceab4dedb676748c99dcbad7799caffd93a50f2a78846d6d879791e771645",
+    "docs/evidence/dataset-validation.md": "c0dc2fe2d3b2c827daf3bcf385d5bfbe68ccc151504fd2faacc19e83656d3777",
+    "docs/evidence/final-verification.md": "e8bc1bfa28d12d60b00d8b21674f19fa90d701b68558bcd3cfeada60f8b64df2",
+    "docs/evidence/local-test-report.md": "279fce7618b3fb007d903733f53af5a58d21364d8acdd276457d3c0c6255b746",
+    "docs/evidence/ml-training-report.md": "9ca5a4358a3af1188c9f8b4d23b0465592f268288e9ef2b6b71415dce44ad600",
+    "docs/evidence/terraform-plan.md": "742a71f09eb115ff51d54442e1048987652a94380b204c3be9bbdc5bf347ec2f",
+    "docs/evidence/terraform-validation.md": "aa5dba2545be0cf944cd3c7edeef556d55108243a42d943f18c476779b529952"
+  },
+  "status": "RESTORED_HASH_VERIFIED",
+  "head_after": "b0a429435b595efb7c604f8774b664e1ca9ecb9b",
+  "backup_directory": "C:\\Users\\User\\AppData\\Local\\Temp\\fulfilliq-restoration-ff76eef3cdc54db5a3fbfb15d00b9fa8\\backup",
+  "existing_evidence": "UNCHANGED",
+  "push": "NOT_RUN",
+  "deploy": "NOT_RUN"
+}

@@ -2,9 +2,9 @@
 
 setup:
 	python -m pip install --upgrade pip
-	python -m pip install -r requirements-dev.txt
-	python -m pip install -e .
-	cd web && npm install
+	python -m pip install -r requirements-lock.txt
+	python -m pip install -e . --no-deps
+	cd web && npm ci
 
 lint:
 	python -m ruff check src tests lambda scripts

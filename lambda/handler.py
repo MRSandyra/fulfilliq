@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import os
@@ -11,7 +12,14 @@ from urllib.parse import unquote_plus
 import boto3
 from botocore.exceptions import ClientError
 
-from fulfilliq.transform import ContractError, event_type, normalized_jsonl, validate_batch
+from fulfilliq.config import MAX_BATCH_BYTES
+from fulfilliq.transform import (
+    ContractError,
+    event_type,
+    normalized_jsonl,
+    validate_batch,
+    verify_batch_id,
+)
 
 LOG = logging.getLogger()
 LOG.setLevel(os.getenv("LOG_LEVEL", "INFO"))
@@ -44,26 +52,28 @@ def _put_immutable(client, *, bucket: str, key: str, body: bytes, content_type: 
     object manually overwritten under the same content-hash filename is sent to
     quarantine instead of replacing trusted curated evidence.
     """
-    try:
-        existing = client.get_object(Bucket=bucket, Key=key)["Body"].read()
-    except KeyError:  # Lightweight local test doubles.
-        existing = None
-    except ClientError as exc:
-        if exc.response.get("Error", {}).get("Code") not in {"NoSuchKey", "404", "NotFound"}:
-            raise
-        existing = None
-    if existing is not None:
-        if existing != body:
-            raise ContractError("immutable curated key has mismatched content")
-        return True
-    client.put_object(
-        Bucket=bucket,
-        Key=key,
-        Body=body,
-        ServerSideEncryption="AES256",
-        ContentType=content_type,
-    )
-    return False
+    for attempt in range(3):
+        try:
+            client.put_object(
+                Bucket=bucket,
+                Key=key,
+                Body=body,
+                ServerSideEncryption="AES256",
+                ContentType=content_type,
+                IfNoneMatch="*",
+            )
+            return False
+        except ClientError as exc:
+            code = exc.response.get("Error", {}).get("Code")
+            if code in {"ConditionalRequestConflict", "409"} and attempt < 2:
+                continue
+            if code not in {"PreconditionFailed", "412"}:
+                raise
+            existing = client.get_object(Bucket=bucket, Key=key)["Body"].read()
+            if existing != body:
+                raise ContractError("IMMUTABLE_CONTENT_CONFLICT") from None
+            return True
+    raise RuntimeError("CONDITIONAL_WRITE_RETRY_EXHAUSTED")
 
 
 def handler(event: dict, context, *, s3_client=None) -> dict:
@@ -76,15 +86,20 @@ def handler(event: dict, context, *, s3_client=None) -> dict:
         if configured_bucket and bucket != configured_bucket:
             raise PermissionError("unexpected bucket")
         if not key.startswith("raw/") or not key.endswith(".jsonl"):
-            LOG.info(json.dumps({"status": "ignored", "key": key}))
+            LOG.info(
+                json.dumps(
+                    {"status": "ignored", "key_sha256": hashlib.sha256(key.encode()).hexdigest()}
+                )
+            )
             continue
         started = perf_counter()
         batch_id = key.rsplit("/", 1)[-1].removesuffix(".jsonl")
         quarantine_prefix = "quarantine"
         try:
             expected_kind, curated_prefix, quarantine_prefix = _destination_prefixes(key)
-            body = client.get_object(Bucket=bucket, Key=key)["Body"].read()
+            body = client.get_object(Bucket=bucket, Key=key)["Body"].read(MAX_BATCH_BYTES + 1)
             events = validate_batch(body.decode("utf-8"))
+            verify_batch_id(batch_id, body.decode("utf-8"))
             kind = event_type(events)
             if kind != expected_kind:
                 raise ContractError("event_type does not match the raw key prefix")
@@ -105,9 +120,15 @@ def handler(event: dict, context, *, s3_client=None) -> dict:
             }
             LOG.info(json.dumps(payload))
             results.append(payload)
-        except (UnicodeDecodeError, ContractError, OSError, ValueError) as exc:
+        except (UnicodeDecodeError, ContractError, OSError, ValueError):
             quarantine_key = f"{quarantine_prefix}/{batch_id}.json"
-            report = {"status": "quarantined", "batch_id": batch_id, "error": str(exc)[:500]}
+            batch_id = hashlib.sha256(key.encode()).hexdigest()
+            quarantine_key = f"{quarantine_prefix}/{batch_id}.json"
+            report = {
+                "status": "quarantined",
+                "batch_id": batch_id,
+                "error": "BATCH_INVALID_REVIEW_PRIVATE_SOURCE",
+            }
             client.put_object(
                 Bucket=bucket,
                 Key=quarantine_key,

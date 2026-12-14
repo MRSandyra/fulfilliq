@@ -1,0 +1,362 @@
+.ops-shell,
+.ops-login {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: #18202c;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ops-shell {
+  max-width: 1500px;
+  padding: 28px 32px;
+  margin: 0 auto;
+}
+.ops-shell h1 {
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.ops-shell h2 {
+  font-size: 1.25rem;
+  margin: 0 0 10px;
+}
+.ops-shell h3 {
+  font-size: 1.05rem;
+  margin: 26px 0 10px;
+}
+.ops-shell p {
+  max-width: 72ch;
+}
+.ops-header,
+.ops-header-actions,
+.ops-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ops-header {
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #d8d2c5;
+}
+.ops-header-actions {
+  font-size: 0.875rem;
+}
+.ops-brand svg {
+  color: #075f5d;
+}
+.ops-scope {
+  color: #734400;
+  margin: 20px 0;
+}
+.ops-shell button,
+.ops-login button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 42px;
+  border: 1px solid #163044;
+  border-radius: 4px;
+  background: #163044;
+  color: #fff;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+.ops-shell button:hover,
+.ops-login button:hover {
+  background: #24455b;
+}
+.ops-shell button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ops-shell label,
+.ops-login label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.ops-shell input,
+.ops-shell select,
+.ops-shell textarea,
+.ops-login input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid #adb9b6;
+  border-radius: 4px;
+  padding: 8px 10px;
+  background: #fcfaf5;
+  color: #18202c;
+  font: inherit;
+  caret-color: #075f5d;
+}
+.ops-shell textarea {
+  resize: vertical;
+}
+.ops-error {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #fff0e8;
+  border: 1px solid #b5413e;
+  padding: 16px;
+  color: #86332f;
+  margin: 18px 0;
+}
+.ops-error p {
+  margin: 0;
+  flex: 1;
+  min-width: 200px;
+}
+.ops-context {
+  background: #fcfaf5;
+  border: 1px solid #d8d2c5;
+  padding: 20px;
+  margin: 22px 0;
+}
+.ops-context > div > span {
+  display: block;
+  color: #52606a;
+}
+.ops-context dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 40px;
+  margin: 18px 0;
+}
+.ops-context dt,
+.ops-summary dt {
+  font-size: 0.875rem;
+  color: #52606a;
+}
+.ops-context dd,
+.ops-summary dd {
+  margin: 3px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.ops-fresh {
+  color: #075f5d;
+}
+.ops-stale,
+.ops-warning {
+  color: #734400;
+}
+.ops-import {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 24px;
+  border-bottom: 1px solid #d8d2c5;
+  padding: 10px 0 24px;
+}
+.ops-import p {
+  margin-bottom: 0;
+  color: #52606a;
+}
+.ops-import form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ops-import label {
+  flex: 1;
+  min-width: 180px;
+}
+.ops-receipt {
+  margin-top: 24px;
+  background: #fcfaf5;
+  padding: 20px;
+  border: 1px solid #d8d2c5;
+}
+.ops-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  margin: 26px 0;
+}
+.ops-summary dd {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.ops-summary small {
+  color: #52606a;
+}
+.ops-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.ops-queue,
+.ops-detail {
+  background: #fcfaf5;
+  border: 1px solid #d8d2c5;
+  padding: 22px;
+  min-width: 0;
+}
+.ops-queue > p,
+.ops-detail form > p {
+  font-size: 0.875rem;
+  color: #52606a;
+}
+.ops-filters {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.ops-filters label {
+  flex: 1;
+  min-width: 160px;
+}
+.ops-shell td {
+  vertical-align: top;
+  font-size: 0.875rem;
+}
+.ops-shell td small {
+  display: block;
+  color: #52606a;
+  margin-top: 5px;
+}
+.ops-shell table {
+  min-width: 560px;
+}
+.ops-shell .ops-order-button {
+  padding: 0;
+  background: none;
+  color: #075f5d;
+  border: 0;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.ops-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.875rem;
+}
+.ops-detail h2 {
+  overflow-wrap: anywhere;
+}
+.ops-detail h2:focus {
+  outline: 2px solid #075f5d;
+  outline-offset: 4px;
+}
+.ops-detail dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 18px 0;
+}
+.ops-detail dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.ops-detail dt {
+  color: #52606a;
+}
+.ops-detail form {
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid #d8d2c5;
+  padding-top: 20px;
+}
+.ops-detail form p {
+  margin: 0;
+}
+.ops-history {
+  padding-left: 20px;
+}
+.ops-history li {
+  padding: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+.ops-history time {
+  display: block;
+  font-size: 0.8rem;
+  color: #52606a;
+}
+.ops-history p {
+  white-space: pre-wrap;
+  margin: 6px 0;
+}
+.ops-empty {
+  padding: 20px 0;
+}
+.ops-login {
+  max-width: 560px;
+  padding: 40px 24px;
+  margin: 40px auto;
+}
+.ops-login h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+.ops-login p {
+  color: #52606a;
+}
+.ops-login form {
+  display: grid;
+  gap: 18px;
+  margin: 24px 0;
+}
+.ops-shell :focus-visible,
+.ops-login :focus-visible {
+  outline: 3px solid #0a7d79;
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .ops-work {
+    grid-template-columns: 1fr;
+  }
+  .ops-import {
+    grid-template-columns: 1fr;
+  }
+  .ops-shell {
+    padding: 20px;
+  }
+  .ops-header-actions {
+    width: 100%;
+  }
+}
+@media (max-width: 540px) {
+  .ops-shell {
+    padding: 16px;
+  }
+  .ops-shell h1 {
+    font-size: 1.5rem;
+  }
+  .ops-queue,
+  .ops-detail {
+    padding: 16px;
+  }
+  .ops-header-actions button {
+    flex: 1;
+  }
+  .ops-context dl {
+    display: grid;
+    gap: 12px;
+  }
+  .ops-summary {
+    display: grid;
+    gap: 16px;
+  }
+  .ops-pagination {
+    flex-wrap: wrap;
+  }
+  .ops-import form {
+    align-items: stretch;
+  }
+  .ops-import button {
+    width: 100%;
+  }
+}

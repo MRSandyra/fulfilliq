@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections.abc import Iterable
 
 from pydantic import ValidationError
@@ -11,11 +12,25 @@ from .contracts import ContractError, parse_event
 
 
 def canonical_json(value: dict) -> str:
-    return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False
+    )
 
 
 def batch_id_from_bytes(content: bytes) -> str:
-    return hashlib.sha256(content).hexdigest()[:16]
+    return hashlib.sha256(content).hexdigest()
+
+
+def verify_batch_id(batch_id: str, text: str) -> None:
+    """SHA256 over canonical UTF-8 raw rows, each newline terminated; legacy 16-hex IDs are verified prefixes."""
+    if not re.fullmatch(r"(?:[0-9a-f]{16}|[0-9a-f]{64})", batch_id):
+        raise ContractError("BATCH_NAME_REQUIRES_CONTENT_HASH")
+    canonical = (
+        "\n".join(canonical_json(json.loads(line)) for line in text.splitlines() if line.strip())
+        + "\n"
+    ).encode("utf-8")
+    if not batch_id_from_bytes(canonical).startswith(batch_id):
+        raise ContractError("BATCH_CONTENT_HASH_MISMATCH")
 
 
 def validate_batch(text: str, *, max_bytes: int = MAX_BATCH_BYTES) -> list[dict]:
@@ -34,8 +49,8 @@ def validate_batch(text: str, *, max_bytes: int = MAX_BATCH_BYTES) -> list[dict]
         try:
             candidate = json.loads(line)
             event = parse_event(candidate)
-        except (json.JSONDecodeError, ValidationError, ContractError, ValueError) as exc:
-            raise ContractError(f"line {number}: {exc}") from exc
+        except (json.JSONDecodeError, ValidationError, ContractError, ValueError, TypeError):
+            raise ContractError(f"line {number}: INVALID_EVENT_SCHEMA_OR_JSON") from None
         if event.order_id in ids:
             raise ContractError(f"line {number}: duplicate order_id within batch")
         ids.add(event.order_id)
@@ -52,7 +67,7 @@ def normalize_event(event: dict) -> dict:
     for key in ("customer_state", "seller_state"):
         if value.get(key):
             value[key] = value[key].upper()
-    if value.get("product_category_primary") is None:
+    if value["event_type"] == "order_placed" and value.get("product_category_primary") is None:
         value["product_category_primary"] = "UNKNOWN"
     return value
 

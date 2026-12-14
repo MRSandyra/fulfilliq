@@ -1,5 +1,11 @@
 # FulfillIQ Cloud
 
+**Status 13 December 2026:** a new provisional, single-store local operator workflow is implemented at /ops, with private SQLite state, registered local keys, explicit CSV reconciliation and persistent actions. Product pilot: **NOT_READY**. Operational ML: **NOT_READY / OFF**. Real merchant, agreed semantics, data rights, deployment access, owners and UAT remain unverified.
+
+Start with the [local runbook](docs/local-operations-runbook.md), [provisional CSV contract](docs/operational-csv-contract.md), and [new implementation evidence and F01–F16 matrix](docs/evidence/2026-12-13-local-implementation/report.md). Python 3.12 / Node 26+, requirements-lock.txt / npm ci are the current local setup. User-uploaded joblib/pickle scoring is disabled.
+
+The portfolio narrative and measured Olist/cloud/model results below are **historical evidence**, not verification of the changed implementation or readiness of a real store. Olist remains Brazilian historical analytics; the synthetic IDR example does not relabel it. Current cloud writes use conditional creation; new source-matched Lambda bundles must be built with scripts/build_lambda.py. Old tracked ZIP/vendor artifacts are archival and are no longer selected by default.
+
 > **What if a delivery-SLA dashboard had to earn its numbers?**
 
 At checkout, an e-commerce customer receives a delivery promise. Operations teams need to know how often that promise is missed, which checkout-time signals are associated with risk, and whether the answer can survive a replay outside a local notebook. The difficult part is not drawing a late-rate chart; it is preserving one defensible definition from messy source files, through retries and invalid events, to a warehouse query and a browser-safe dashboard.

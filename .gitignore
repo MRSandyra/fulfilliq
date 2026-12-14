@@ -36,3 +36,9 @@ __pycache__/
 .terraform/
 *.pem
 planned.tfplan
+*.tfplan
+artifacts/fulfilliq-lambda-current.zip
+artifacts/fulfilliq-lambda-current.manifest.json
+local-access-keys.json
+operations.sqlite3*
+.local-ops/

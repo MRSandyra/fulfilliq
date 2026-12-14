@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from . import athena
+from .storage import resolve_snapshot
 
 METRIC_KEYS = (
     "total_orders",
@@ -25,9 +26,12 @@ def _numeric(value: Any) -> Decimal | None:
     if value is None:
         return None
     try:
-        return Decimal(str(value))
+        result = Decimal(str(value))
+        if not result.is_finite():
+            raise ValueError
+        return result
     except (InvalidOperation, ValueError) as exc:
-        raise ValueError(f"metric is not numeric: {value!r}") from exc
+        raise ValueError("CLOUD_METRIC_INVALID") from exc
 
 
 def reconcile_cloud(local_export: Path, *, view: str, workgroup: str) -> dict[str, Any]:
@@ -38,7 +42,13 @@ def reconcile_cloud(local_export: Path, *, view: str, workgroup: str) -> dict[st
     """
     if not IDENTIFIER.fullmatch(view):
         raise ValueError("view must be a one- or two-part SQL identifier")
-    local_path = local_export / "overview.json"
+    schema = view.rsplit(".", 1)[0] + "." if "." in view else ""
+    _, conflicts = athena.query_rows(
+        f"SELECT count(*) AS conflicts FROM {schema}v_historical_conflicts", workgroup=workgroup
+    )
+    if len(conflicts) != 1 or _numeric(conflicts[0].get("conflicts")) != 0:
+        raise ValueError("CLOUD_HISTORICAL_IMMUTABLE_ORDER_CONFLICT")
+    local_path = resolve_snapshot(local_export) / "overview.json"
     local = json.loads(local_path.read_text(encoding="utf-8"))
     sql = (
         "SELECT count(*) AS total_orders, "

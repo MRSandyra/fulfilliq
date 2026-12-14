@@ -2,13 +2,18 @@ from __future__ import annotations
 
 import json
 import math
+import re
+import tempfile
 from datetime import UTC, datetime
 from numbers import Real
 from pathlib import Path
 
 import duckdb
+import pandas as pd
 
 from .config import ensure_dir
+from .storage import publish_snapshot, resolve_snapshot
+from .transform import canonical_json, validate_batch
 
 # This is an allowlist, not a best-effort redaction pass.  A dashboard export is
 # a public boundary: adding a new analytics JSON file must be reviewed before it
@@ -53,26 +58,6 @@ PII_FIELD_TOKENS = frozenset(
     }
 )
 
-LOCAL_SQL = """
-CREATE OR REPLACE VIEW placed AS
-SELECT * EXCLUDE (rn) FROM (
-  SELECT *, row_number() OVER (PARTITION BY order_id ORDER BY event_ts, filename) AS rn
-  FROM read_json_auto('{placed}', filename=true)
-) WHERE rn = 1;
-CREATE OR REPLACE VIEW outcomes AS
-SELECT * EXCLUDE (rn) FROM (
-  SELECT *, row_number() OVER (PARTITION BY order_id ORDER BY event_ts, filename) AS rn
-  FROM read_json_auto('{outcomes}', filename=true)
-) WHERE rn = 1;
-CREATE OR REPLACE VIEW facts AS
-SELECT p.*, o.delivered_date, o.final_order_status,
- CASE WHEN o.final_order_status = 'delivered' AND o.delivered_date IS NOT NULL
-      AND p.promised_delivery_date IS NOT NULL THEN 1 ELSE 0 END AS eligible_delivery,
- CASE WHEN o.final_order_status = 'delivered' AND CAST(o.delivered_date AS DATE) > CAST(p.promised_delivery_date AS DATE)
-      THEN 1 ELSE 0 END AS delivery_late
-FROM placed p LEFT JOIN outcomes o USING(order_id);
-"""
-
 
 def _json_safe(value: object) -> object:
     """Convert dataframe NaN/Infinity values to JSON's explicit null."""
@@ -91,18 +76,12 @@ def _write_json(path: Path, value: object) -> None:
     )
 
 
-def _glob(path: Path) -> str:
-    return str(path / "curated" / "*" / "*.jsonl").replace("\\", "/")
-
-
 def export_local(input_dir: Path, output_dir: Path, *, mode: str = "local") -> dict:
+    input_dir = resolve_snapshot(input_dir)
     ensure_dir(output_dir)
-    placed = str(input_dir / "curated" / "order_placed" / "*.jsonl").replace("\\", "/")
-    outcomes = str(input_dir / "curated" / "delivery_outcome" / "*.jsonl").replace("\\", "/")
     if not list((input_dir / "curated" / "order_placed").glob("*.jsonl")):
         raise ValueError("no curated order_placed batches found")
-    con = duckdb.connect()
-    con.execute(LOCAL_SQL.format(placed=placed, outcomes=outcomes))
+    con = _curated_connection(input_dir)
     overview = (
         con.execute("""SELECT count(*) total_orders, sum(eligible_delivery) eligible_delivered_orders,
       sum(delivery_late) late_delivered_orders,
@@ -148,6 +127,7 @@ def export_local(input_dir: Path, output_dir: Path, *, mode: str = "local") -> d
         "duplicate_batches": ingest.get("duplicates", 0),
         "orphan_outcomes": _orphan_outcomes(con),
         "definition": "Late means delivered calendar date is after promised calendar date.",
+        "source_reconciliation": ingest.get("source_reconciliation"),
     }
     risk = {
         "model_available": False,
@@ -161,8 +141,6 @@ def export_local(input_dir: Path, output_dir: Path, *, mode: str = "local") -> d
         "quality.json": quality,
         "risk_summary.json": risk,
     }
-    for name, value in payloads.items():
-        _write_json(output_dir / name, value)
     manifest = {
         "schema_version": 1,
         "dataset_mode": mode,
@@ -176,7 +154,11 @@ def export_local(input_dir: Path, output_dir: Path, *, mode: str = "local") -> d
         "model_version": None,
         "files": list(payloads),
     }
-    _write_json(output_dir / "manifest.json", manifest)
+    with tempfile.TemporaryDirectory(prefix=".export-", dir=output_dir) as temporary:
+        stage = Path(temporary)
+        for name, value in {**payloads, "manifest.json": manifest}.items():
+            _write_json(stage / name, value)
+        publish_snapshot(output_dir, {p.name: p.read_bytes() for p in stage.iterdir()})
     con.close()
     return manifest
 
@@ -190,13 +172,14 @@ def _orphan_outcomes(con: duckdb.DuckDBPyConnection) -> int:
     return int(row[0])
 
 
-def copy_dashboard_data(input_dir: Path, output_dir: Path, *, mode: str) -> None:
+def copy_dashboard_data(input_dir: Path, output_dir: Path, *, mode: str, failpoint=None) -> None:
     """Publish only reviewed aggregate artifacts to the browser directory.
 
     The source directory can contain local-only analysis files.  Unknown JSON
     files and identifier-like fields are rejected rather than silently copied.
     """
     ensure_dir(output_dir)
+    input_dir = resolve_snapshot(input_dir)
     paths = {path.name: path for path in input_dir.glob("*.json")}
     required = DASHBOARD_PUBLIC_FILES
     missing = required - paths.keys()
@@ -205,16 +188,216 @@ def copy_dashboard_data(input_dir: Path, output_dir: Path, *, mode: str) -> None
     unknown = paths.keys() - DASHBOARD_PUBLIC_FILES
     if unknown:
         raise ValueError(f"dashboard export contains unreviewed JSON files: {sorted(unknown)}")
-    stale = {path.name for path in output_dir.glob("*.json")} - DASHBOARD_PUBLIC_FILES
+    stale = {
+        str(path.relative_to(output_dir))
+        for path in output_dir.rglob("*")
+        if path.is_file()
+        and path.name not in DASHBOARD_PUBLIC_FILES
+        and path.name not in {"current.json", ".gitkeep"}
+    }
     if stale:
         raise ValueError(f"dashboard output contains stale unreviewed JSON files: {sorted(stale)}")
+    payloads = {}
     for name, path in paths.items():
-        payload = json.loads(path.read_text(encoding="utf-8"))
+        payload = json.loads(
+            path.read_text(encoding="utf-8"), parse_constant=lambda _: _invalid_json()
+        )
         _assert_dashboard_safe(payload, source=name)
-        (output_dir / name).write_bytes(path.read_bytes())
-    manifest = json.loads((output_dir / "manifest.json").read_text())
-    manifest["dataset_mode"] = mode
-    _write_json(output_dir / "manifest.json", manifest)
+        _validate_public_file(name, payload)
+        payloads[name] = path.read_bytes()
+    manifest = json.loads(payloads["manifest.json"])
+    if manifest["dataset_mode"] != mode:
+        raise ValueError("DATASET_PROVENANCE_CANNOT_BE_RELABELED")
+    publish_snapshot(output_dir, payloads, failpoint=failpoint)
+
+
+def _invalid_json():
+    raise ValueError("NON_FINITE_JSON_REJECTED")
+
+
+def _curated_connection(input_dir: Path):
+    """Historical checkout events are immutable. Contradictions are rejected.
+
+    Explicit table types avoid filename tie-breaking and all-null JSON inference.
+    """
+    con = duckdb.connect()
+    for kind, table in (("order_placed", "placed"), ("delivery_outcome", "outcomes")):
+        records: dict[str, dict] = {}
+        for path in (input_dir / "curated" / kind).glob("*.jsonl"):
+            for event in validate_batch(path.read_text(encoding="utf-8")):
+                old = records.get(event["order_id"])
+                if old and canonical_json(old) != canonical_json(event):
+                    con.close()
+                    raise ValueError("HISTORICAL_IMMUTABLE_ORDER_CONFLICT")
+                records[event["order_id"]] = event
+        columns = ["schema_version", "event_type", "order_id", "event_ts", "promised_delivery_date"]
+        columns += (
+            [
+                "customer_state",
+                "seller_state",
+                "items_count",
+                "seller_count",
+                "order_value_brl",
+                "freight_brl",
+                "product_category_primary",
+            ]
+            if kind == "order_placed"
+            else ["delivered_date", "final_order_status"]
+        )
+        frame = pd.DataFrame(list(records.values()), columns=columns)
+        con.register("_" + table, frame)
+        expressions = [
+            f'CAST("{col}" AS {"DECIMAL(18,2)" if col in {"order_value_brl", "freight_brl"} else "VARCHAR"}) AS "{col}"'
+            for col in columns
+        ]
+        con.execute(f"CREATE TABLE {table} AS SELECT {','.join(expressions)} FROM _{table}")
+    con.execute("""CREATE VIEW facts AS SELECT p.*,o.delivered_date,o.final_order_status,
+    CASE WHEN o.final_order_status='delivered' AND o.delivered_date IS NOT NULL AND p.promised_delivery_date IS NOT NULL THEN 1 ELSE 0 END eligible_delivery,
+    CASE WHEN o.final_order_status='delivered' AND CAST(o.delivered_date AS DATE)>CAST(p.promised_delivery_date AS DATE) THEN 1 ELSE 0 END delivery_late
+    FROM placed p LEFT JOIN outcomes o USING(order_id)""")
+    return con
+
+
+def _validate_public_file(name: str, payload: object) -> None:
+    def count(value):
+        return (
+            type(value) in {int, float}
+            and math.isfinite(value)
+            and value >= 0
+            and int(value) == value
+        )
+
+    def rate(value):
+        return (
+            value is None
+            or type(value) in {int, float}
+            and math.isfinite(value)
+            and 0 <= value <= 1
+        )
+
+    valid = False
+    if name == "manifest.json" and isinstance(payload, dict):
+        valid = (
+            payload.get("schema_version") == 1
+            and payload.get("dataset_mode") in {"synthetic", "local"}
+            and payload.get("source_name")
+            in {"Synthetic FulfillIQ fixtures", "Olist Brazilian E-Commerce Public Dataset"}
+            and payload.get("source_url")
+            == "https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce"
+            and set(payload)
+            == {
+                "schema_version",
+                "dataset_mode",
+                "source_name",
+                "source_url",
+                "source_period",
+                "generated_at_utc",
+                "source_system",
+                "model_version",
+                "files",
+            }
+        )
+        if valid:
+            datetime.fromisoformat(payload["generated_at_utc"])
+    elif name == "overview.json" and isinstance(payload, dict):
+        valid = (
+            set(payload)
+            == {
+                "total_orders",
+                "eligible_delivered_orders",
+                "late_delivered_orders",
+                "late_delivery_rate",
+                "gmv_brl",
+                "undelivered_orders",
+            }
+            and all(
+                count(payload.get(k))
+                for k in (
+                    "total_orders",
+                    "eligible_delivered_orders",
+                    "late_delivered_orders",
+                    "undelivered_orders",
+                )
+            )
+            and rate(payload.get("late_delivery_rate"))
+            and payload.get("gmv_brl") is not None
+        )
+        if valid:
+            total, eligible, late = (
+                payload[k]
+                for k in ("total_orders", "eligible_delivered_orders", "late_delivered_orders")
+            )
+            valid = (
+                late <= eligible <= total
+                and payload["undelivered_orders"] == total - eligible
+                and payload["late_delivery_rate"] == (late / eligible if eligible else None)
+            )
+    elif name.startswith("sla_") and isinstance(payload, list):
+        key = {
+            "sla_daily.json": "purchase_date",
+            "sla_regions.json": "customer_state",
+            "sla_categories.json": "product_category_primary",
+        }[name]
+        valid = True
+        for row in payload:
+            if (
+                not isinstance(row, dict)
+                or set(row)
+                - {
+                    key,
+                    "orders_placed",
+                    "eligible_delivered_orders",
+                    "late_delivered_orders",
+                    "late_delivery_rate",
+                    "gmv_brl",
+                }
+                or not all(
+                    count(row.get(k))
+                    for k in ("orders_placed", "eligible_delivered_orders", "late_delivered_orders")
+                )
+                or not rate(row.get("late_delivery_rate"))
+            ):
+                valid = False
+                break
+            value = row.get(key)
+            pattern = (
+                r"\d{4}-\d{2}-\d{2}"
+                if key == "purchase_date"
+                else r"[A-Z]{2,8}"
+                if key == "customer_state"
+                else r"[\w -]{1,128}"
+            )
+            if not isinstance(value, str) or not re.fullmatch(pattern, value):
+                valid = False
+                break
+    elif name == "quality.json" and isinstance(payload, dict):
+        valid = (
+            set(payload)
+            <= {
+                "label_coverage",
+                "quarantined_batches",
+                "duplicate_batches",
+                "orphan_outcomes",
+                "definition",
+                "source_reconciliation",
+            }
+            and rate(payload.get("label_coverage"))
+            and all(
+                count(payload.get(k))
+                for k in ("quarantined_batches", "duplicate_batches", "orphan_outcomes")
+            )
+            and payload.get("definition")
+            == "Late means delivered calendar date is after promised calendar date."
+        )
+    elif name == "risk_summary.json" and isinstance(payload, dict):
+        valid = (
+            payload.get("model_available") is False
+            and set(payload) <= {"model_available", "message"}
+            and isinstance(payload.get("message", ""), str)
+            and "@" not in payload.get("message", "")
+        )
+    if not valid:
+        raise ValueError("PUBLIC_SCHEMA_INVALID: " + name)
 
 
 def _assert_dashboard_safe(value: object, *, source: str, path: str = "$") -> None:

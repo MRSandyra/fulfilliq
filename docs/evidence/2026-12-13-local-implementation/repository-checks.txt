@@ -1,0 +1,26 @@
+pytest
+...............................................................          [100%]
+63 passed in 7.20s
+
+ruff
+All checks passed!
+
+ruff_format
+49 files already formatted
+
+mypy
+Success: no issues found in 21 source files
+
+actionlint
+
+terraform_fmt
+
+terraform_validate
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mregistry.terraform.io/hashicorp/aws: failed to verify checksum of registry.terraform.io/hashicorp/aws 5.100.0 package cached in in C:\Users\User\AppData\Local\Temp\fulfilliq-implementation-5698cade16bd43ea9d15615f092259f9\tf-data\providers: CreateFile C:/Users\User\AppData: Access is denied.[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m
+[31m╵[0m[0m
+
+git_diff_check
+

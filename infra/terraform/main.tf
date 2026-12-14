@@ -1,4 +1,7 @@
 locals {
+  lambda_sources     = sort(concat(["lambda/handler.py", "lambda/requirements.txt", "requirements-lock.txt"], [for name in ["__init__.py", "config.py", "contracts.py", "transform.py"] : "src/fulfilliq/${name}"]))
+  lambda_source_hash = sha256(join("\n", [for name in local.lambda_sources : "${name}:${sha256(replace(file("${path.module}/../../${name}"), "\r\n", "\n"))}"]))
+  lambda_manifest    = try(jsondecode(file(replace(var.lambda_zip_path, ".zip", ".manifest.json"))), {})
   tags = {
     Project     = "FulfillIQ"
     Environment = var.environment
@@ -63,9 +66,15 @@ resource "aws_lambda_function" "transform" {
   runtime          = "python3.12"
   handler          = "handler.handler"
   filename         = var.lambda_zip_path
-  source_code_hash = filebase64sha256(var.lambda_zip_path)
-  memory_size      = 256
-  timeout          = 30
+  source_code_hash = try(filebase64sha256(var.lambda_zip_path), null)
+  lifecycle {
+    precondition {
+      condition     = try(local.lambda_manifest.deployed_source_sha256 == local.lambda_source_hash && local.lambda_manifest.zip_sha256 == filesha256(var.lambda_zip_path), false)
+      error_message = "Build the current Lambda ZIP and matching provenance manifest from this checkout; archival or stale artifacts are forbidden."
+    }
+  }
+  memory_size = 256
+  timeout     = 30
   # This account enforces a minimum unreserved concurrency of 10. A reservation
   # of 2 is therefore not permitted; no reservation is safer than a rejected deploy.
   environment {

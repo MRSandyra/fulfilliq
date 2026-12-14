@@ -1,0 +1,545 @@
+{
+  "baseline": {
+    "source_orders": 9,
+    "prepared": {
+      "source_status_counts": {
+        "delivered": 7,
+        "canceled": 1,
+        "shipped": 1
+      },
+      "placed_events": 7,
+      "outcome_events": 7,
+      "missing_customer_state": 0,
+      "multi_seller_orders": 1
+    },
+    "ingest": {
+      "processed": 2,
+      "curated": 2,
+      "quarantined": 0,
+      "duplicates": 0,
+      "errors": []
+    },
+    "overview": {
+      "total_orders": 7.0,
+      "eligible_delivered_orders": 7.0,
+      "late_delivered_orders": 6.0,
+      "late_delivery_rate": 0.8571428571428571,
+      "gmv_brl": 280.0,
+      "undelivered_orders": 0.0
+    },
+    "independent_reference": {
+      "total_orders": 7,
+      "eligible_delivered_orders": 7,
+      "late_delivered_orders": 6,
+      "gmv_brl": 280.0,
+      "late_delivery_rate": 0.8571428571428571
+    },
+    "matches": true
+  },
+  "retry": {
+    "processed": 2,
+    "curated": 0,
+    "quarantined": 0,
+    "duplicates": 2,
+    "errors": []
+  },
+  "missing-promise": {
+    "source_count": 9,
+    "placed_count": 6,
+    "removed_id": true,
+    "quality": {
+      "source_status_counts": {
+        "delivered": 7,
+        "canceled": 1,
+        "shipped": 1
+      },
+      "placed_events": 6,
+      "outcome_events": 6,
+      "missing_customer_state": 0,
+      "multi_seller_orders": 1
+    }
+  },
+  "missing-purchase": {
+    "source_count": 9,
+    "placed_count": 6,
+    "removed_id": true,
+    "quality": {
+      "source_status_counts": {
+        "delivered": 7,
+        "canceled": 1,
+        "shipped": 1
+      },
+      "placed_events": 6,
+      "outcome_events": 7,
+      "missing_customer_state": 0,
+      "multi_seller_orders": 1
+    }
+  },
+  "null-money": {
+    "event": {
+      "customer_state": "SP",
+      "event_ts": "2018-03-01 09:00:00",
+      "event_type": "order_placed",
+      "freight_brl": 0.0,
+      "items_count": 1,
+      "order_id": "fixture-order-a",
+      "order_value_brl": 0.0,
+      "product_category_primary": "housewares",
+      "promised_delivery_date": "2018-03-10",
+      "schema_version": 1,
+      "seller_count": 1,
+      "seller_state": "SP"
+    },
+    "source_validation": {
+      "generated_at_utc": "2026-12-13T11:04:00.471000+00:00",
+      "files": [
+        {
+          "logical_name": "orders",
+          "name": "olist_orders_dataset.csv",
+          "bytes": 1311,
+          "sha256": "a1e648795f293b8a612820949bd1fc43b2343c1f680d8278f218c4e5f5adce9d"
+        },
+        {
+          "logical_name": "items",
+          "name": "olist_order_items_dataset.csv",
+          "bytes": 586,
+          "sha256": "494930a547a42d83a38f156e62ff6ba1044be8e00d690594c5356d94984bc7a6"
+        },
+        {
+          "logical_name": "customers",
+          "name": "olist_customers_dataset.csv",
+          "bytes": 263,
+          "sha256": "20641e2f2e83cf32e36862f80f307f52e23f06407b88ac4fd87f8693629ffdde"
+        },
+        {
+          "logical_name": "products",
+          "name": "olist_products_dataset.csv",
+          "bytes": 188,
+          "sha256": "b5b2cc4717b61f4cf683f169e340d717249ef4e3f79fdc81528adb21cffa390c"
+        },
+        {
+          "logical_name": "sellers",
+          "name": "olist_sellers_dataset.csv",
+          "bytes": 85,
+          "sha256": "f5534265636d309202be63bdb5710154ce52fc0bea6cbc4e4f3553486660b0b1"
+        },
+        {
+          "logical_name": "translations",
+          "name": "product_category_name_translation.csv",
+          "bytes": 76,
+          "sha256": "00f6ad032d694df1e9ec5b9da33a85acc9df75ebd144d97b3bc91033bde404c1"
+        }
+      ],
+      "row_counts": {
+        "orders": 9,
+        "items": 8,
+        "customers": 9,
+        "products": 7,
+        "sellers": 2,
+        "translations": 1
+      },
+      "null_counts": {
+        "orders_delivered_date": 2,
+        "orders_estimated_date": 0,
+        "customer_state": 0
+      },
+      "referential_integrity": {
+        "items_without_order": 0,
+        "orders_without_customer": 0
+      }
+    }
+  },
+  "duplicate-item": {
+    "event": {
+      "customer_state": "SP",
+      "event_ts": "2018-03-01 09:00:00",
+      "event_type": "order_placed",
+      "freight_brl": 6.0,
+      "items_count": 2,
+      "order_id": "fixture-order-a",
+      "order_value_brl": 20.0,
+      "product_category_primary": "housewares",
+      "promised_delivery_date": "2018-03-10",
+      "schema_version": 1,
+      "seller_count": 1,
+      "seller_state": "SP"
+    },
+    "source_validation": {
+      "generated_at_utc": "2026-12-13T11:04:00.530827+00:00",
+      "files": [
+        {
+          "logical_name": "orders",
+          "name": "olist_orders_dataset.csv",
+          "bytes": 1311,
+          "sha256": "a1e648795f293b8a612820949bd1fc43b2343c1f680d8278f218c4e5f5adce9d"
+        },
+        {
+          "logical_name": "items",
+          "name": "olist_order_items_dataset.csv",
+          "bytes": 652,
+          "sha256": "ce808993ec2c85796be621bb620adbf57e38ec0976e716d0a6baf91aaf7b26c9"
+        },
+        {
+          "logical_name": "customers",
+          "name": "olist_customers_dataset.csv",
+          "bytes": 263,
+          "sha256": "20641e2f2e83cf32e36862f80f307f52e23f06407b88ac4fd87f8693629ffdde"
+        },
+        {
+          "logical_name": "products",
+          "name": "olist_products_dataset.csv",
+          "bytes": 188,
+          "sha256": "b5b2cc4717b61f4cf683f169e340d717249ef4e3f79fdc81528adb21cffa390c"
+        },
+        {
+          "logical_name": "sellers",
+          "name": "olist_sellers_dataset.csv",
+          "bytes": 85,
+          "sha256": "f5534265636d309202be63bdb5710154ce52fc0bea6cbc4e4f3553486660b0b1"
+        },
+        {
+          "logical_name": "translations",
+          "name": "product_category_name_translation.csv",
+          "bytes": 76,
+          "sha256": "00f6ad032d694df1e9ec5b9da33a85acc9df75ebd144d97b3bc91033bde404c1"
+        }
+      ],
+      "row_counts": {
+        "orders": 9,
+        "items": 9,
+        "customers": 9,
+        "products": 7,
+        "sellers": 2,
+        "translations": 1
+      },
+      "null_counts": {
+        "orders_delivered_date": 2,
+        "orders_estimated_date": 0,
+        "customer_state": 0
+      },
+      "referential_integrity": {
+        "items_without_order": 0,
+        "orders_without_customer": 0
+      }
+    }
+  },
+  "duplicate-product-join": {
+    "customer_state": "SP",
+    "event_ts": "2018-03-01 09:00:00",
+    "event_type": "order_placed",
+    "freight_brl": 6.0,
+    "items_count": 2,
+    "order_id": "fixture-order-a",
+    "order_value_brl": 20.0,
+    "product_category_primary": "housewares",
+    "promised_delivery_date": "2018-03-10",
+    "schema_version": 1,
+    "seller_count": 1,
+    "seller_state": "SP"
+  },
+  "contract-infinity": {
+    "accepted": true,
+    "normalized": [
+      {
+        "schema_version": 1,
+        "event_type": "order_placed",
+        "order_id": "probe-order",
+        "event_ts": "2026-12-01T09:00:00",
+        "promised_delivery_date": "2026-12-05",
+        "customer_state": "SP",
+        "seller_state": "RJ",
+        "items_count": 1,
+        "seller_count": 1,
+        "order_value_brl": Infinity,
+        "freight_brl": 2.0,
+        "product_category_primary": "housewares"
+      }
+    ]
+  },
+  "contract-negative-timezone": {
+    "accepted": true,
+    "normalized": [
+      {
+        "schema_version": 1,
+        "event_type": "order_placed",
+        "order_id": "probe-order",
+        "event_ts": "2026-12-01T09:00:00-03:00",
+        "promised_delivery_date": "2026-12-05",
+        "customer_state": "SP",
+        "seller_state": "RJ",
+        "items_count": 1,
+        "seller_count": 1,
+        "order_value_brl": 10.0,
+        "freight_brl": 2.0,
+        "product_category_primary": "housewares"
+      }
+    ]
+  },
+  "contract-positive-timezone": {
+    "accepted": false,
+    "error_type": "ContractError",
+    "error": "line 1: 1 validation error for OrderPlaced\nevent_ts\n  Value error, event_ts must be a timezone-naive source timestamp [type=value_error, input_value='2026-12-01T09:00:00+07:00', input_type=str]\n    Fo"
+  },
+  "contract-unknown-column": {
+    "accepted": false,
+    "error_type": "ContractError",
+    "error": "line 1: 1 validation error for OrderPlaced\nstore_id\n  Extra inputs are not permitted [type=extra_forbidden, input_value='store-a', input_type=str]\n    For further information visit https://errors.pyda"
+  },
+  "contract-nan": {
+    "accepted": false,
+    "error_type": "ContractError",
+    "error": "line 1: 1 validation error for OrderPlaced\norder_value_brl\n  Input should be greater than or equal to 0 [type=greater_than_equal, input_value=nan, input_type=float]\n    For further information visit h"
+  },
+  "shape-null": {
+    "crash": "AttributeError",
+    "error": "'NoneType' object has no attribute 'get'"
+  },
+  "shape-array": {
+    "crash": "AttributeError",
+    "error": "'list' object has no attribute 'get'"
+  },
+  "shape-invalid-json": {
+    "processed": 1,
+    "curated": 0,
+    "quarantined": 1,
+    "duplicates": 0,
+    "errors": [
+      {
+        "batch_id": "batch",
+        "error": "line 1: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+      }
+    ]
+  },
+  "shape-blank-lines": {
+    "processed": 1,
+    "curated": 1,
+    "quarantined": 0,
+    "duplicates": 0,
+    "errors": []
+  },
+  "unverified-hash": {
+    "records": [
+      {
+        "status": "curated",
+        "batch_id": "not-a-content-hash",
+        "event_type": "order_placed",
+        "count": 1,
+        "elapsed_ms": 0.15
+      }
+    ]
+  },
+  "cloud-missing-key-without-list": {
+    "raised": "ClientError",
+    "code": "AccessDenied",
+    "puts": 0
+  },
+  "cloud-concurrency": {
+    "both_reported_new": true,
+    "writes": 2,
+    "conditional_write": false,
+    "final_content": "content-a"
+  },
+  "local-concurrency": {
+    "reports": [
+      {
+        "processed": 1,
+        "curated": 1,
+        "quarantined": 0,
+        "duplicates": 0,
+        "errors": []
+      },
+      {
+        "processed": 1,
+        "curated": 1,
+        "quarantined": 0,
+        "duplicates": 0,
+        "errors": []
+      }
+    ],
+    "curated_files": 1,
+    "final_order": "order-b"
+  },
+  "failure-partial-write": {
+    "first": {
+      "processed": 1,
+      "curated": 0,
+      "quarantined": 1,
+      "duplicates": 0,
+      "errors": [
+        {
+          "batch_id": "same",
+          "error": "audit injected disk-full after partial write"
+        }
+      ]
+    },
+    "curated_partial_remains": true,
+    "bytes": 20,
+    "retry": {
+      "processed": 1,
+      "curated": 0,
+      "quarantined": 1,
+      "duplicates": 0,
+      "errors": [
+        {
+          "batch_id": "same",
+          "error": "immutable curated key has mismatched content"
+        }
+      ]
+    }
+  },
+  "batch-vs-import-atomicity": {
+    "report": {
+      "processed": 2,
+      "curated": 1,
+      "quarantined": 1,
+      "duplicates": 0,
+      "errors": [
+        {
+          "batch_id": "z",
+          "error": "line 1: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        }
+      ]
+    },
+    "curated_files": 1
+  },
+  "no-completed-deliveries": {
+    "crash": "IOException",
+    "error": "IO Error: No files found that match the pattern \"C:/Users/User/AppData/Local/Temp/fulfilliq-implementation-5698cade16bd43ea9d15615f092259f9/reproduction/cases/no-outcomes-curated/curated/delivery_outcome/*.jsonl\""
+  },
+  "conflicting-events-and-promise-update": [
+    {
+      "name": "a10-z99",
+      "ingest": {
+        "processed": 3,
+        "curated": 3,
+        "quarantined": 0,
+        "duplicates": 0,
+        "errors": []
+      },
+      "overview": {
+        "total_orders": 1.0,
+        "eligible_delivered_orders": 1.0,
+        "late_delivered_orders": 1.0,
+        "late_delivery_rate": 1.0,
+        "gmv_brl": 10.0,
+        "undelivered_orders": 0.0
+      }
+    },
+    {
+      "name": "a99-z10",
+      "ingest": {
+        "processed": 3,
+        "curated": 3,
+        "quarantined": 0,
+        "duplicates": 0,
+        "errors": []
+      },
+      "overview": {
+        "total_orders": 1.0,
+        "eligible_delivered_orders": 1.0,
+        "late_delivered_orders": 1.0,
+        "late_delivery_rate": 1.0,
+        "gmv_brl": 99.0,
+        "undelivered_orders": 0.0
+      }
+    }
+  ],
+  "metric-helper-order-dependence": {
+    "forward": 99.0,
+    "reverse": 10.0
+  },
+  "publication-partial-failure": {
+    "error": "dashboard privacy boundary rejected risk_summary.json:$.order_id",
+    "public_total_after_failure": 999,
+    "original_total": 7.0
+  },
+  "stale-non-json-public-file": {
+    "survives_publish": true
+  },
+  "privacy-schema-and-values": {
+    "identifier_in_allowed_value_accepted": true,
+    "one_order_cell_allowed": true
+  },
+  "over-50mib-source": {
+    "accepted": true,
+    "file_bytes": 52430135,
+    "placed": 7
+  },
+  "lambda-artifact-drift": {
+    "handler_matches": false,
+    "source_differences": [
+      {
+        "file": "fulfilliq/athena.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/aws_pipeline.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/cli.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/config.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/contracts.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/datasets.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/exports.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/local_pipeline.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/metrics.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/reconciliation.py",
+        "status": "missing"
+      },
+      {
+        "file": "fulfilliq/replay.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/transform.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/__init__.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/ml/evaluate.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/ml/features.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/ml/score.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/ml/train.py",
+        "status": "different"
+      },
+      {
+        "file": "fulfilliq/ml/__init__.py",
+        "status": "different"
+      }
+    ]
+  }
+}

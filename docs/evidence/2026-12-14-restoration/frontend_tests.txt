@@ -1,0 +1,5 @@
+
+> fulfilliq-dashboard@0.1.0 test
+> vitest run --reporter=json --outputFile=C:\Users\User\AppData\Local\Temp\fulfilliq-restoration-ff76eef3cdc54db5a3fbfb15d00b9fa8\frontend-tests.json
+
+JSON report written to C:/Users/User/AppData/Local/Temp/fulfilliq-restoration-ff76eef3cdc54db5a3fbfb15d00b9fa8/frontend-tests.json

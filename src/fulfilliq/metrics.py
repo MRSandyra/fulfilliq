@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 from datetime import date
+from decimal import Decimal, InvalidOperation
 
 
 def is_late(delivered_date: str | date | None, promised_date: str | date | None) -> bool | None:
@@ -14,7 +15,11 @@ def is_late(delivered_date: str | date | None, promised_date: str | date | None)
 
 
 def kpis(rows: Iterable[dict]) -> dict[str, int | float | None]:
-    unique: dict[str, dict] = {row["order_id"]: row for row in rows}
+    unique: dict[str, dict] = {}
+    for row in rows:
+        if row["order_id"] in unique and unique[row["order_id"]] != row:
+            raise ValueError("HISTORICAL_IMMUTABLE_ORDER_CONFLICT")
+        unique[row["order_id"]] = row
     values = list(unique.values())
     eligible = [
         r
@@ -24,7 +29,21 @@ def kpis(rows: Iterable[dict]) -> dict[str, int | float | None]:
         and r.get("promised_delivery_date")
     ]
     late = [r for r in eligible if is_late(r["delivered_date"], r["promised_delivery_date"])]
-    gmv = sum(float(r.get("order_value_brl") or 0) for r in values)
+    known = all(r.get("order_value_brl") is not None for r in values)
+    amounts = []
+    for row in values:
+        if row.get("order_value_brl") is None:
+            continue
+        try:
+            amount = Decimal(str(row["order_value_brl"]))
+            if not amount.is_finite() or not 0 <= amount <= Decimal("999999999999.99"):
+                raise ValueError
+            if amount * 100 != (amount * 100).to_integral_value():
+                raise ValueError
+            amounts.append(amount)
+        except (InvalidOperation, ValueError):
+            raise ValueError("HISTORICAL_MONEY_INVALID") from None
+    gmv = sum(amounts, Decimal(0))
     late_delays = [
         (
             date.fromisoformat(str(r["delivered_date"])[:10])
@@ -38,7 +57,7 @@ def kpis(rows: Iterable[dict]) -> dict[str, int | float | None]:
         "late_delivered_orders": len(late),
         "late_delivery_rate": len(late) / len(eligible) if eligible else None,
         "undelivered_orders": len(values) - len(eligible),
-        "gmv_brl": round(gmv, 2),
+        "gmv_brl": float(gmv) if known else None,
         "average_delay_days_late_only": sum(late_delays) / len(late_delays)
         if late_delays
         else None,

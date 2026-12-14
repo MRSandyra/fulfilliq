@@ -1,0 +1,86 @@
+ M .github/workflows/ci.yml
+ M .github/workflows/deploy-lambda.yml
+ M .gitignore
+ M Makefile
+ M PRODUCT.md
+ M README.md
+ M infra/terraform/main.tf
+ M infra/terraform/variables.tf
+ M lambda/handler.py
+ M lambda/requirements.txt
+ M pyproject.toml
+ M requirements-dev.txt
+ M scripts/build_lambda.py
+ M sql/01_order_placed.sql
+ M sql/03_quality_views.sql
+ M sql/04_order_facts.sql
+ M src/fulfilliq/cli.py
+ M src/fulfilliq/contracts.py
+ M src/fulfilliq/datasets.py
+ M src/fulfilliq/exports.py
+ M src/fulfilliq/local_pipeline.py
+ M src/fulfilliq/metrics.py
+ M src/fulfilliq/ml/score.py
+ M src/fulfilliq/reconciliation.py
+ M src/fulfilliq/replay.py
+ M src/fulfilliq/transform.py
+ M tests/integration/test_local_pipeline.py
+ M tests/unit/test_dashboard_privacy.py
+ M tests/unit/test_lambda_namespace.py
+ M tests/unit/test_metrics.py
+ M tests/unit/test_reconciliation.py
+ M web/package-lock.json
+ M web/package.json
+ M web/src/data.ts
+ M web/src/main.tsx
+ M web/src/math.ts
+ M web/src/styles.css
+ M web/src/types.ts
+ M web/vite.config.ts
+?? docs/evidence/2026-12-13-local-implementation/acceptance-matrix.md
+?? docs/evidence/2026-12-13-local-implementation/automatic-alert-drill.json
+?? docs/evidence/2026-12-13-local-implementation/before-probes.json
+?? docs/evidence/2026-12-13-local-implementation/capacity-initial.json
+?? docs/evidence/2026-12-13-local-implementation/historical-mobile.jpg
+?? docs/evidence/2026-12-13-local-implementation/lambda-build-manifest.json
+?? docs/evidence/2026-12-13-local-implementation/npm-audit.json
+?? docs/evidence/2026-12-13-local-implementation/operator-capacity-before-preview.json
+?? docs/evidence/2026-12-13-local-implementation/operator-capacity-final.json
+?? docs/evidence/2026-12-13-local-implementation/operator-capacity-fixed.json
+?? docs/evidence/2026-12-13-local-implementation/ops-desktop.jpg
+?? docs/evidence/2026-12-13-local-implementation/ops-mobile.jpg
+?? docs/evidence/2026-12-13-local-implementation/pip-audit.json
+?? docs/evidence/2026-12-13-local-implementation/post-transfer.md
+?? docs/evidence/2026-12-13-local-implementation/pytest-local.xml
+?? docs/evidence/2026-12-13-local-implementation/pytest-repository.xml
+?? docs/evidence/2026-12-13-local-implementation/report.md
+?? docs/evidence/2026-12-13-local-implementation/repository-checks.txt
+?? docs/evidence/2026-12-13-local-implementation/repository-terraform-validate.txt
+?? docs/evidence/2026-12-13-local-implementation/repository-verification.json
+?? docs/evidence/2026-12-13-local-implementation/transfer-manifest.json
+?? docs/evidence/2026-12-13-local-implementation/ui-finish-review.md
+?? docs/evidence/2026-12-13-local-implementation/verification-summary.json
+?? docs/evidence/2026-12-14-restoration/restore-manifest.json
+?? docs/local-operations-runbook.md
+?? docs/operational-csv-contract.md
+?? requirements-lock.txt
+?? scripts/generate_operational_fixture.py
+?? scripts/verify_local_operations.py
+?? scripts/verify_operator_capacity.py
+?? src/fulfilliq/operations.py
+?? src/fulfilliq/ops_server.py
+?? src/fulfilliq/storage.py
+?? tests/conftest.py
+?? tests/contract/test_operations.py
+?? tests/integration/test_historical_safety.py
+?? tests/integration/test_historical_sql.py
+?? tests/integration/test_operations_http.py
+?? tests/integration/test_operations_workflow.py
+?? tests/unit/test_ml_disabled.py
+?? web/src/boundary.tsx
+?? web/src/data.test.ts
+?? web/src/ops-app.test.tsx
+?? web/src/ops-app.tsx
+?? web/src/ops-schema.test.ts
+?? web/src/ops-schema.ts
+?? web/src/ops.css

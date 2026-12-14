@@ -6,7 +6,7 @@ from pathlib import Path
 
 from . import athena, aws_pipeline, datasets, exports, local_pipeline, reconciliation, replay
 from .ml.score import score_aggregate
-from .ml.train import train_from_facts
+from .storage import resolve_snapshot
 
 
 def path(value: str) -> Path:
@@ -112,12 +112,18 @@ def main(argv: list[str] | None = None) -> None:
             }
         )
     elif args.command == "train":
-        _print(train_from_facts(args.input / "facts.jsonl", args.output))
+        from .ml.train import train_from_facts
+
+        _print(train_from_facts(resolve_snapshot(args.input) / "facts.jsonl", args.output))
     elif args.command == "score":
         _print(score_aggregate(args.model, args.input, args.output))
     elif args.command == "compare-warehouse":
-        local = json.loads((args.local / "overview.json").read_text(encoding="utf-8"))
-        cloud = json.loads((args.cloud / "overview.json").read_text(encoding="utf-8"))
+        local = json.loads(
+            (resolve_snapshot(args.local) / "overview.json").read_text(encoding="utf-8")
+        )
+        cloud = json.loads(
+            (resolve_snapshot(args.cloud) / "overview.json").read_text(encoding="utf-8")
+        )
         differences = {
             key: {"local": local.get(key), "cloud": cloud.get(key)}
             for key in set(local) | set(cloud)

@@ -1,0 +1,7 @@
+{
+  "scope": "VERIFIED_LOCAL_TEST_SINK_ONLY",
+  "trigger": "HTTP rejected import",
+  "automatic_scheduler_seconds": 18.58000059999904,
+  "maintenance_poll_seconds": 30,
+  "real_owner_notification": "NOT_VERIFIED"
+}

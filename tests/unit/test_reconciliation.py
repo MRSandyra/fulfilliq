@@ -25,7 +25,9 @@ def test_reconcile_cloud_emits_machine_readable_match(tmp_path, monkeypatch):
         "query_rows",
         lambda sql, *, workgroup: (
             "query-123",
-            [{key: str(value) for key, value in overview.items()}],
+            [{"conflicts": "0"}]
+            if "v_historical_conflicts" in sql
+            else [{key: str(value) for key, value in overview.items()}],
         ),
     )
 
@@ -45,9 +47,26 @@ def test_reconcile_cloud_rejects_unsafe_identifier_and_reports_mismatch(tmp_path
     monkeypatch.setattr(
         reconciliation.athena,
         "query_rows",
-        lambda sql, *, workgroup: ("query-456", [{"total_orders": "4"}]),
+        lambda sql, *, workgroup: (
+            "query-456",
+            [{"conflicts": "0"}] if "v_historical_conflicts" in sql else [{"total_orders": "4"}],
+        ),
     )
     result = reconciliation.reconcile_cloud(
         tmp_path, view="fulfilliq.v_order_delivery", workgroup="wg"
     )
     assert result["status"] == "MISMATCH"
+
+
+def test_reconciliation_fails_closed_before_kpis_on_conflicts(tmp_path, monkeypatch):
+    _local_export(tmp_path)
+    queries = []
+
+    def query(sql, *, workgroup):
+        queries.append(sql)
+        return "conflict-query", [{"conflicts": "1"}]
+
+    monkeypatch.setattr(reconciliation.athena, "query_rows", query)
+    with pytest.raises(ValueError, match="IMMUTABLE_ORDER_CONFLICT"):
+        reconciliation.reconcile_cloud(tmp_path, view="fulfilliq.v_order_delivery", workgroup="wg")
+    assert len(queries) == 1
