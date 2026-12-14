@@ -1,0 +1,69 @@
+{
+  "built_at_utc": "2026-12-13T12:22:14.815583+00:00",
+  "dependencies": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0"
+    },
+    {
+      "name": "boto3",
+      "version": "1.40.59"
+    },
+    {
+      "name": "botocore",
+      "version": "1.40.76"
+    },
+    {
+      "name": "jmespath",
+      "version": "1.1.0"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.12.3"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.41.4"
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "s3transfer",
+      "version": "0.14.0"
+    },
+    {
+      "name": "six",
+      "version": "1.17.0"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0"
+    }
+  ],
+  "deployed_source_sha256": "a7d4212a6d8fed417636c10ad8216a6f5c3e2f54336a2ff7f619730d4583beeb",
+  "schema_version": 1,
+  "source_commit": "55ff56b222fdcca6b19bb44361adbe59f78c3307",
+  "source_files": [
+    "lambda/handler.py",
+    "lambda/requirements.txt",
+    "requirements-lock.txt",
+    "src/fulfilliq/__init__.py",
+    "src/fulfilliq/config.py",
+    "src/fulfilliq/contracts.py",
+    "src/fulfilliq/transform.py"
+  ],
+  "source_hash_rule": "sorted path:sha256(LF-normalized source), newline joined",
+  "target": "cp312-manylinux2014-x86_64",
+  "working_tree_modified": true,
+  "zip_sha256": "03231cf0bcefe2350edd18992e524322efd669709f3c633ec230b805e1964117"
+}
