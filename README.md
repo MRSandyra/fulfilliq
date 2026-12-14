@@ -23,6 +23,17 @@ The work spans data preparation, business reporting, a web interface, and reliab
 
 The historical analysis uses Olist data. The operator workflow and capacity tests use generated orders; real-store results and business impact remain unmeasured.
 
+## My contribution and skills
+
+I built the order-data workflow, delivery dashboard, and local follow-up tools, and documented the checks and limitations behind the results.
+
+| Skill demonstrated | My contribution |
+|---|---|
+| Data engineering and analysis | Prepared order data and defined delivery measures that keep duplicate records and missing values from distorting results. |
+| Product development | Built the dashboard and workflow for priorities, assignments, handling status, and notes. |
+| Cloud engineering | Implemented the historical AWS data workflow and recorded how its results matched local calculations. |
+| Reliability and communication | Tested competing edits, failed imports, and backup/restore; documented the evidence and what still needs validation. |
+
 ## What users can do
 
 ### Explore delivery performance
